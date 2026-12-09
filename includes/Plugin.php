@@ -21,6 +21,7 @@ final class Plugin {
 		PostType::init();
 		Settings::init();
 		Block::init();
+		Placement::init();
 		add_action( 'init', array( self::class, 'load_textdomain' ) );
 	}
 

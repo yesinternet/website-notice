@@ -42,4 +42,6 @@ spl_autoload_register(
 	}
 );
 
+require WEBSITE_NOTICE_DIR . 'functions.php';
+
 add_action( 'plugins_loaded', array( Plugin::class, 'init' ) );
