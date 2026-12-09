@@ -64,3 +64,19 @@ test( 'no close button unless the setting is on', async ( {
 			.getByRole( 'button', { name: 'Close announcements' } )
 	).toHaveCount( 0 );
 } );
+
+test( 'closing the slider on a wide screen hides it', async ( {
+	page,
+	requestUtils,
+} ) => {
+	await createMessage( requestUtils, 'A second message' );
+	await page.setViewportSize( { width: 1280, height: 800 } );
+	await page.goto( '/' );
+	const bar = page.locator( BAR );
+	await expect( bar ).toHaveClass( /\bis-slider\b/ );
+	await expect( bar ).toHaveAttribute( 'data-website-notice-ready', '' );
+	await bar.getByRole( 'button', { name: 'Close announcements' } ).click();
+	await expect( bar ).toBeHidden();
+	await page.reload();
+	await expect( bar ).toBeHidden();
+} );

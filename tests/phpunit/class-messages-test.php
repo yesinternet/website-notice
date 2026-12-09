@@ -124,6 +124,19 @@ final class Messages_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The limit counts messages that show today: twenty that start later don't hide one that
+	 * shows now.
+	 */
+	public function test_the_limit_counts_only_messages_shown_today(): void {
+		for ( $i = 0; $i < 21; $i++ ) {
+			$this->message( "Later $i", array( PostType::START => '2026-12-01' ), array( 'menu_order' => 1 ) );
+		}
+		$this->message( 'Today', array(), array( 'menu_order' => 99 ) );
+
+		$this->assertSame( array( 'Today' ), $this->titles( Messages::active( $this->now() ) ) );
+	}
+
+	/**
 	 * A message without text doesn't show; the text, not the name, is the message.
 	 */
 	public function test_a_message_without_text_doesnt_show(): void {

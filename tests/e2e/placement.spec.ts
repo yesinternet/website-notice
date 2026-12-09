@@ -57,6 +57,41 @@ test.describe( 'on the front end', () => {
 		expect( [ 'NONE', 'SCRIPT', 'LINK', 'STYLE' ] ).toContain( first );
 	} );
 
+	test( 'Review Focus 1: inside the page, a focused link keeps a visible outline', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await deleteMessages( requestUtils );
+		await createMessage(
+			requestUtils,
+			'A placed message, <a href="/">with a link</a>'
+		);
+		await setSettings( requestUtils, { placement: 'manual' } );
+		const created = ( await requestUtils.createPage( {
+			title: 'Shortcode',
+			content: '[website_notice]',
+			status: 'publish',
+		} ) ) as unknown as { link: string };
+		await page.goto( created.link );
+		const link = page
+			.locator( BAR )
+			.getByRole( 'link', { name: 'with a link' } );
+		await link.focus();
+		const style = await link.evaluate( ( element ) => {
+			const computed = getComputedStyle( element );
+			return {
+				outlineColor: computed.outlineColor,
+				outlineWidth: parseFloat( computed.outlineWidth ),
+				outlineStyle: computed.outlineStyle,
+				background: computed.backgroundColor,
+			};
+		} );
+		expect( style.outlineStyle ).toBe( 'solid' );
+		expect( style.outlineWidth ).toBeGreaterThanOrEqual( 2 );
+		expect( style.outlineColor ).not.toBe( 'rgba(0, 0, 0, 0)' );
+		expect( style.background ).toBe( 'rgba(0, 0, 0, 0)' );
+	} );
+
 	test( 'manual placement: only where the shortcode is', async ( {
 		page,
 		requestUtils,

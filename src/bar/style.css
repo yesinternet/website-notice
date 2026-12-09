@@ -54,12 +54,15 @@
 
 /*
  * Some classic themes (Twenty Twenty-One) paint a light background behind a
- * focused link, which would hide the bar's light text. The repeated classes
- * outweigh such theme rules.
+ * focused link, which would hide the bar's light text, or hide its outline.
+ * The repeated classes outweigh such theme rules.
  */
 .wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__text.website-notice__text a:focus {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
 	background: transparent;
 	color: inherit;
+	text-decoration: underline;
 }
 
 /*
@@ -147,8 +150,11 @@
 	border: 0;
 }
 
-/* Hidden before paint by the head script when the visitor closed the bar. */
-.website-notice-dismissed .wp-block-website-notice-bar {
+/*
+ * Hidden before paint by the head script when the visitor closed the bar. The
+ * repeated class outweighs the slider's display: grid on wide screens.
+ */
+.website-notice-dismissed .wp-block-website-notice-bar.wp-block-website-notice-bar {
 	display: none;
 }
 

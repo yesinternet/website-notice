@@ -110,6 +110,38 @@ final class Post_Type_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Messages are read through the REST API only by those who may edit posts: an anonymous
+	 * visitor can't see upcoming or switched-off messages and their dates.
+	 */
+	public function test_rest_read_needs_edit_posts(): void {
+		self::factory()->post->create(
+			array(
+				'post_type'   => PostType::NAME,
+				'post_status' => 'publish',
+				'meta_input'  => array( PostType::START => '2030-11-28' ),
+			)
+		);
+		$id = self::factory()->post->create(
+			array(
+				'post_type'   => PostType::NAME,
+				'post_status' => 'publish',
+			)
+		);
+
+		wp_set_current_user( 0 );
+		$this->assertSame( 401, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . PostType::NAME ) )->get_status() );
+		$this->assertSame( 401, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . PostType::NAME . '/' . $id ) )->get_status() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertSame( 403, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . PostType::NAME ) )->get_status() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$response = rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . PostType::NAME ) );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertCount( 2, $response->get_data() );
+	}
+
+	/**
 	 * The title is only a name for the admin list.
 	 */
 	public function test_title_placeholder(): void {

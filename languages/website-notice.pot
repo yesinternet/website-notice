@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T12:52:51+00:00\n"
+"POT-Creation-Date: 2026-12-09T13:18:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: website-notice\n"
 
 #. Plugin Name of the plugin
 #: website-notice.php
-#: includes/PostType.php:149
+#: includes/PostType.php:151
 #: build/bar/index.js:1
 msgid "Website Notice"
 msgstr ""
@@ -76,7 +76,7 @@ msgid "The end date is before the start date: the message won’t show."
 msgstr ""
 
 #: includes/Admin/Fields.php:101
-#: includes/PostType.php:148
+#: includes/PostType.php:150
 msgid "Message"
 msgstr ""
 
@@ -225,76 +225,80 @@ msgstr ""
 msgid "Close announcements"
 msgstr ""
 
-#: includes/PostType.php:113
+#: includes/PostType.php:115
 msgid "Name (only in this list)"
 msgstr ""
 
-#: includes/PostType.php:126
-#: includes/PostType.php:127
 #: includes/PostType.php:128
 #: includes/PostType.php:129
-#: includes/PostType.php:160
+#: includes/PostType.php:130
+#: includes/PostType.php:131
+#: includes/PostType.php:162
 msgid "Message updated."
 msgstr ""
 
-#: includes/PostType.php:131
-#: includes/PostType.php:159
+#: includes/PostType.php:133
+#: includes/PostType.php:161
 msgid "Message published."
 msgstr ""
 
-#: includes/PostType.php:132
+#: includes/PostType.php:134
 msgid "Message saved."
 msgstr ""
 
-#: includes/PostType.php:133
+#: includes/PostType.php:135
 msgid "Message submitted."
 msgstr ""
 
-#: includes/PostType.php:134
-#: includes/PostType.php:161
+#: includes/PostType.php:136
+#: includes/PostType.php:163
 msgid "Message scheduled."
 msgstr ""
 
-#: includes/PostType.php:135
+#: includes/PostType.php:137
 msgid "Message draft updated."
 msgstr ""
 
-#: includes/PostType.php:147
-#: includes/PostType.php:150
+#: includes/PostType.php:149
+#: includes/PostType.php:152
 msgid "Messages"
 msgstr ""
 
-#: includes/PostType.php:151
-#: includes/PostType.php:152
+#: includes/PostType.php:153
+#: includes/PostType.php:154
 msgid "Add New Message"
 msgstr ""
 
-#: includes/PostType.php:153
+#: includes/PostType.php:155
 msgid "Edit Message"
 msgstr ""
 
-#: includes/PostType.php:154
+#: includes/PostType.php:156
 msgid "New Message"
 msgstr ""
 
-#: includes/PostType.php:155
+#: includes/PostType.php:157
 msgid "View Message"
 msgstr ""
 
-#: includes/PostType.php:156
+#: includes/PostType.php:158
 msgid "Search Messages"
 msgstr ""
 
-#: includes/PostType.php:157
+#: includes/PostType.php:159
 msgid "No messages found."
 msgstr ""
 
-#: includes/PostType.php:158
+#: includes/PostType.php:160
 msgid "No messages found in Trash."
 msgstr ""
 
-#: includes/PostType.php:162
+#: includes/PostType.php:164
 msgid "Message reverted to draft."
+msgstr ""
+
+#: includes/RestController.php:52
+msgid "Sorry, you are not allowed to read messages."
 msgstr ""
 
 #. translators: %s: a setting's label, e.g. "Seconds per message".

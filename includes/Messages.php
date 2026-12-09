@@ -57,7 +57,8 @@ final class Messages {
 			array(
 				'post_type'      => PostType::NAME,
 				'post_status'    => 'publish',
-				'posts_per_page' => self::LIMIT,
+				// Every switched-on message: the dates are checked below, then the limit.
+				'posts_per_page' => -1,
 				'no_found_rows'  => true,
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- A handful of messages.
 				'meta_query'     => array(
@@ -73,7 +74,8 @@ final class Messages {
 				),
 			)
 		);
-		return array_values( array_filter( $posts, fn ( WP_Post $post ): bool => self::shows( $post, $now ) ) );
+		$shown = array_filter( $posts, fn ( WP_Post $post ): bool => self::shows( $post, $now ) );
+		return array_slice( array_values( $shown ), 0, self::LIMIT );
 	}
 
 	/**
