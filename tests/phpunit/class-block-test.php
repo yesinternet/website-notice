@@ -74,6 +74,7 @@ final class Block_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Summer offer', $html );
 		$this->assertStringNotContainsString( 'website-notice__close', $html );
 		$this->assertTrue( wp_style_is( Block::STYLE, 'enqueued' ) );
+		$this->assertTrue( wp_script_is( Block::SCRIPT, 'enqueued' ) );
 		$this->assertNotContains( Block::MODULE, wp_script_modules()->get_queue() );
 	}
 
