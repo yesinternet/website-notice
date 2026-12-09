@@ -34,6 +34,10 @@ Write short messages (bold, italic, links and text colour), switch them on, and 
 
 Check that the message is published, Active, within its dates (in the site's time zone), and has some text. Website Notice → Messages shows "Shown today" for each. If Placement is "Only where I place it", add the block, shortcode or template tag.
 
+= Who can add messages? =
+
+Editors and Administrators: a message shows on every page, so messages use the page permissions. Authors and Contributors don't see the Website Notice menu.
+
 = How do I keep a sticky header below the bar? =
 
 Use `var(--website-notice-height, 0px)`. See README.md on GitHub.

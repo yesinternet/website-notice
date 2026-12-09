@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Core lets anyone read a published post of a type in the REST API, even a private type. A
  * message with a future start date, or switched off, isn't meant to be seen yet: reading them
- * needs `edit_posts`. Visitors see messages only in the bar.
+ * needs the type's edit capability (Editors and up). Visitors see messages only in the bar.
  */
 final class RestController extends WP_REST_Posts_Controller {
 
@@ -41,10 +41,10 @@ final class RestController extends WP_REST_Posts_Controller {
 	}
 
 	/**
-	 * An error for those who may not edit posts; null to let core decide the rest.
+	 * An error for those who don't manage messages; null to let core decide the rest.
 	 */
 	private static function can_read(): ?WP_Error {
-		if ( current_user_can( 'edit_posts' ) ) {
+		if ( current_user_can( get_post_type_object( PostType::NAME )->cap->edit_posts ) ) {
 			return null;
 		}
 		return new WP_Error(

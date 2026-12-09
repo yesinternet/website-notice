@@ -110,10 +110,69 @@ final class Post_Type_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Messages are read through the REST API only by those who may edit posts: an anonymous
+	 * A message shows on every page, so only Editors and Administrators manage them: Authors
+	 * and Contributors can't create, edit, publish or read one, nor see the menu.
+	 *
+	 * @dataProvider roles
+	 *
+	 * @param string $role    The user's role.
+	 * @param bool   $manages Whether that role manages messages.
+	 */
+	public function test_only_editors_and_up_manage_messages( string $role, bool $manages ): void {
+		$id   = self::factory()->post->create(
+			array(
+				'post_type'   => PostType::NAME,
+				'post_status' => 'publish',
+			)
+		);
+		$user = self::factory()->user->create( array( 'role' => $role ) );
+		wp_set_current_user( $user );
+		$own = self::factory()->post->create(
+			array(
+				'post_type'   => PostType::NAME,
+				'post_status' => 'draft',
+				'post_author' => $user,
+			)
+		);
+		$cap = get_post_type_object( PostType::NAME )->cap;
+
+		$this->assertSame( $manages, current_user_can( $cap->edit_posts ), 'menu and new messages' );
+		$this->assertSame( $manages, current_user_can( $cap->publish_posts ), 'publish' );
+		$this->assertSame( $manages, current_user_can( 'edit_post', $id ), "another's message" );
+		$this->assertSame( $manages, current_user_can( 'edit_post', $own ), 'own message' );
+		$this->assertSame( $manages, current_user_can( 'delete_post', $own ), 'delete own message' );
+
+		$request = new WP_REST_Request( 'POST', '/wp/v2/' . PostType::NAME );
+		$request->set_body_params(
+			array(
+				'content' => 'Sale today',
+				'status'  => 'publish',
+				'meta'    => array( PostType::ACTIVE => true ),
+			)
+		);
+		$this->assertSame( $manages ? 201 : 403, rest_do_request( $request )->get_status(), 'REST create' );
+		$this->assertSame( $manages ? 200 : 403, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . PostType::NAME ) )->get_status(), 'REST read' );
+	}
+
+	/**
+	 * Roles and whether they manage messages.
+	 *
+	 * @return array<string, array{0: string, 1: bool}>
+	 */
+	public static function roles(): array {
+		return array(
+			'administrator' => array( 'administrator', true ),
+			'editor'        => array( 'editor', true ),
+			'author'        => array( 'author', false ),
+			'contributor'   => array( 'contributor', false ),
+		);
+	}
+
+	/**
+	 * Messages are read through the REST API only by those who manage them: an anonymous
 	 * visitor can't see upcoming or switched-off messages and their dates.
 	 */
-	public function test_rest_read_needs_edit_posts(): void {
+	public function test_rest_read_needs_managers(): void {
 		self::factory()->post->create(
 			array(
 				'post_type'   => PostType::NAME,

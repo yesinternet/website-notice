@@ -50,10 +50,12 @@ final class PostType {
 				'show_in_nav_menus'     => false,
 				'show_in_rest'          => true,
 				'rest_base'             => self::NAME,
-				// Only those who may edit posts read messages there: no early look at a sale.
+				// Only those who manage messages read them there: no early look at a sale.
 				'rest_controller_class' => RestController::class,
 				'menu_icon'             => 'dashicons-megaphone',
-				'capability_type'       => 'post',
+				// A message shows on every page: managed with the page capabilities, which
+				// Editors and Administrators have and Authors and Contributors don't.
+				'capability_type'       => 'page',
 				'map_meta_cap'          => true,
 				'hierarchical'          => false,
 				// custom-fields: the REST API shows registered meta only with it.
