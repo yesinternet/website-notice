@@ -36,6 +36,11 @@
 		</properties>
 	</rule>
 
+	<!-- Tests apply core hooks (enter_title_here, …) to check the plugin's callbacks. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
 	<!-- Classes are named after their file (includes/Admin/Fields.php), not class-*.php. -->
 	<rule ref="WordPress.Files.FileName">
 		<exclude-pattern>/includes/*</exclude-pattern>

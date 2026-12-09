@@ -18,6 +18,7 @@ final class Plugin {
 	 * Runs on `plugins_loaded`.
 	 */
 	public static function init(): void {
+		PostType::init();
 		add_action( 'init', array( self::class, 'load_textdomain' ) );
 	}
 
