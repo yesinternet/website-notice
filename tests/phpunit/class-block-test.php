@@ -184,6 +184,24 @@ final class Block_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Without its built files (GitHub's "Download ZIP" has none) the plugin can't show the bar:
+	 * administrators are told why and where to get the right zip.
+	 */
+	public function test_notice_when_the_build_is_missing(): void {
+		$this->assertSame( 10, has_action( 'admin_notices', array( Block::class, 'admin_notice' ) ) );
+		$missing = WEBSITE_NOTICE_DIR . 'no-such-folder';
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$notice = Block::build_notice( $missing );
+		$this->assertStringContainsString( 'notice-error', $notice );
+		$this->assertStringContainsString( 'https://github.com/yesinternet/website-notice/releases/latest', $notice );
+		$this->assertSame( '', Block::build_notice( WEBSITE_NOTICE_DIR . 'build/bar' ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertSame( '', Block::build_notice( $missing ) );
+	}
+
+	/**
 	 * The icons: decorative inline SVGs.
 	 */
 	public function test_icons(): void {

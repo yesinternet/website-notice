@@ -43,6 +43,32 @@ final class Block {
 	 */
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ) );
+		add_action( 'admin_notices', array( self::class, 'admin_notice' ) );
+	}
+
+	/**
+	 * Tells administrators when the built block is missing. Runs on `admin_notices`.
+	 */
+	public static function admin_notice(): void {
+		echo self::build_notice( WEBSITE_NOTICE_DIR . 'build/bar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped as it is built.
+	}
+
+	/**
+	 * A notice when the block's built files aren't in $dir, for those who manage plugins; "" when
+	 * all is well. GitHub's "Download ZIP" holds the source only: without build/ there's no bar.
+	 *
+	 * @param string $dir The folder with the built block.json.
+	 */
+	public static function build_notice( string $dir ): string {
+		if ( is_readable( $dir . '/block.json' ) || ! current_user_can( 'activate_plugins' ) ) {
+			return '';
+		}
+		return sprintf(
+			'<div class="notice notice-error"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
+			esc_html__( 'Website Notice can’t show the bar: its built files are missing. Install the plugin from the website-notice.zip of a release, not from GitHub’s “Download ZIP”.', 'website-notice' ),
+			esc_url( 'https://github.com/yesinternet/website-notice/releases/latest' ),
+			esc_html__( 'Get the latest release', 'website-notice' )
+		);
 	}
 
 	/**

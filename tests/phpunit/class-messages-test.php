@@ -194,6 +194,35 @@ final class Messages_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A script or style closed sloppily, or not at all, still goes with its code: it never shows
+	 * as text in the bar.
+	 */
+	public function test_malformed_script_and_style_go_with_their_code(): void {
+		kses_remove_filters();
+		$spaced   = get_post( $this->message( 'Name', array(), array( 'post_content' => 'Hello <script>alert(1)</script >there' ) ) );
+		$unclosed = get_post( $this->message( 'Name', array(), array( 'post_content' => 'Hi <style>p{color:red}' ) ) );
+
+		$this->assertSame( 'Hello there', Messages::html( $spaced ) );
+		$this->assertSame( 'Hi', Messages::html( $unclosed ) );
+	}
+
+	/**
+	 * Asked again in the same request (head assets, close button, the bar itself), the messages
+	 * cost no new query until one of them changes.
+	 */
+	public function test_asked_again_without_new_queries(): void {
+		global $wpdb;
+		$this->message( 'First' );
+		Messages::active( $this->now() );
+		$queries = $wpdb->num_queries;
+		Messages::active( $this->now() );
+
+		$this->assertSame( $queries, $wpdb->num_queries );
+		$this->message( 'Second' );
+		$this->assertCount( 2, Messages::active( $this->now() ) );
+	}
+
+	/**
 	 * Spans keep only their colour, background colour and underline.
 	 */
 	public function test_span_styles_are_limited(): void {

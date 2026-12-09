@@ -92,6 +92,33 @@ test.describe( 'on the front end', () => {
 		expect( style.background ).toBe( 'rgba(0, 0, 0, 0)' );
 	} );
 
+	test( 'Review Focus 1: inside a coloured group, the buttons stay transparent', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await createMessage( requestUtils, 'A second placed message' );
+		await setSettings( requestUtils, {
+			placement: 'manual',
+			dismissible: true,
+		} );
+		const created = ( await requestUtils.createPage( {
+			title: 'Group',
+			content:
+				'<!-- wp:group {"backgroundColor":"black"} --><div class="wp-block-group has-black-background-color has-background">[website_notice]</div><!-- /wp:group -->',
+			status: 'publish',
+		} ) ) as unknown as { link: string };
+		await page.goto( created.link );
+		const buttons = page.locator( BAR ).getByRole( 'button' );
+		await expect( buttons ).toHaveCount( 4 );
+		await page.mouse.move( 5, 5 );
+		for ( const button of await buttons.all() ) {
+			await expect( button ).toHaveCSS(
+				'background-color',
+				'rgba(0, 0, 0, 0)'
+			);
+		}
+	} );
+
 	test( 'manual placement: only where the shortcode is', async ( {
 		page,
 		requestUtils,

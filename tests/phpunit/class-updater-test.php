@@ -92,13 +92,14 @@ final class Updater_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Review Focus 3: GitHub refuses or fails: no update, and no new request for an hour.
+	 * Review Focus 3: GitHub refuses or fails: no update (the plugin stays listed as up to date,
+	 * with its auto-update toggle), and no new request for an hour.
 	 */
 	public function test_github_unavailable(): void {
 		$this->github( 403, array( 'message' => 'API rate limit exceeded' ) );
 
-		$this->assertFalse( $this->check() );
-		$this->assertFalse( $this->check() );
+		$this->assert_up_to_date( $this->check() );
+		$this->assert_up_to_date( $this->check() );
 		$this->assertSame( 1, $this->calls );
 		$timeout = (int) get_option( '_site_transient_timeout_' . Updater::TRANSIENT ) - time();
 		$this->assertLessThanOrEqual( HOUR_IN_SECONDS, $timeout );
@@ -117,7 +118,7 @@ final class Updater_Test extends WP_UnitTestCase {
 			}
 		);
 
-		$this->assertFalse( $this->check() );
+		$this->assert_up_to_date( $this->check() );
 	}
 
 	/**
@@ -130,7 +131,7 @@ final class Updater_Test extends WP_UnitTestCase {
 	public function test_unusable_releases( array $changes ): void {
 		$this->github( 200, $changes + $this->release() );
 
-		$this->assertFalse( $this->check() );
+		$this->assert_up_to_date( $this->check() );
 	}
 
 	/**
@@ -173,7 +174,7 @@ final class Updater_Test extends WP_UnitTestCase {
 	public function test_bad_json(): void {
 		$this->github( 200, null, '{not json' );
 
-		$this->assertFalse( $this->check() );
+		$this->assert_up_to_date( $this->check() );
 	}
 
 	/**
@@ -213,6 +214,18 @@ final class Updater_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * "View details" while GitHub is down: an error of our own, not WordPress.org's details for
+	 * some other plugin with the same slug.
+	 */
+	public function test_plugin_information_while_github_is_down(): void {
+		$this->github( 403, array( 'message' => 'API rate limit exceeded' ) );
+		$info = Updater::info( false, 'plugin_information', (object) array( 'slug' => 'website-notice' ) );
+
+		$this->assertWPError( $info );
+		$this->assertSame( 'website_notice_unavailable', $info->get_error_code() );
+	}
+
+	/**
 	 * Other plugins' details are left alone.
 	 */
 	public function test_other_plugin_information_untouched(): void {
@@ -238,6 +251,18 @@ final class Updater_Test extends WP_UnitTestCase {
 		$this->assertSame( '/tmp/x/', Updater::source( '/tmp/x/', '/tmp', null, array( 'plugin' => 'akismet/akismet.php' ) ) );
 		global $wp_filesystem;
 		$wp_filesystem->rmdir( $remote, true );
+	}
+
+	/**
+	 * No update offered: the installed version and no package, so core lists the plugin under
+	 * "no update" and keeps its auto-update toggle.
+	 *
+	 * @param mixed $update What check() returned.
+	 */
+	private function assert_up_to_date( mixed $update ): void {
+		$this->assertIsArray( $update );
+		$this->assertSame( WEBSITE_NOTICE_VERSION, $update['version'] );
+		$this->assertSame( '', $update['package'] );
 	}
 
 	/**

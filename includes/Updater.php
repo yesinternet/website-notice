@@ -46,7 +46,8 @@ final class Updater {
 	 * @param mixed  $update      What another filter returned (false by default).
 	 * @param array  $plugin_data The plugin's headers.
 	 * @param string $plugin_file The plugin's basename.
-	 * @return mixed The update's data, false without one, or $update for other plugins.
+	 * @return mixed The latest release's data (the installed version without one), or $update for
+	 *               other plugins.
 	 */
 	public static function check( mixed $update, array $plugin_data, string $plugin_file ): mixed {
 		if ( plugin_basename( WEBSITE_NOTICE_FILE ) !== $plugin_file ) {
@@ -54,7 +55,14 @@ final class Updater {
 		}
 		$release = self::release();
 		if ( null === $release ) {
-			return false;
+			// No usable release (GitHub down, rate-limited, or nothing to install): the installed
+			// version, so core lists the plugin as up to date and keeps its auto-update toggle.
+			return array(
+				'slug'    => self::SLUG,
+				'version' => (string) ( $plugin_data['Version'] ?? WEBSITE_NOTICE_VERSION ),
+				'url'     => self::RELEASES,
+				'package' => '',
+			);
 		}
 		return array(
 			'slug'         => self::SLUG,
@@ -139,7 +147,8 @@ final class Updater {
 		}
 		$release = self::release();
 		if ( null === $release ) {
-			return $result;
+			// Not WordPress.org's details for whatever plugin there has the same slug.
+			return new WP_Error( 'website_notice_unavailable', __( 'The release details can’t be loaded from GitHub right now. Please try again later.', 'website-notice' ) );
 		}
 		return (object) array(
 			'name'          => 'Website Notice',

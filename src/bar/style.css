@@ -102,10 +102,11 @@
 
 /*
  * At least 24 px to tap. The repeated classes outweigh classic themes' global
- * button styles (background, border, padding).
+ * button styles (background, border, padding), including Twenty Twenty-One's
+ * `.has-background button:not(:hover):not(:active):not(.has-background)`.
  */
-.wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__button.website-notice__button,
-.wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__close.website-notice__close {
+.wp-block-website-notice-bar.wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__button.website-notice__button,
+.wp-block-website-notice-bar.wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__close.website-notice__close {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -201,7 +202,7 @@
 	 * Nothing rotates, so there's nothing to pause: previous and next stay.
 	 * As heavy as the button rule above, and after it, so it wins.
 	 */
-	.wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__button.website-notice__button--rotation {
+	.wp-block-website-notice-bar.wp-block-website-notice-bar.wp-block-website-notice-bar .website-notice__button.website-notice__button--rotation {
 		display: none;
 	}
 }

@@ -103,7 +103,9 @@ final class Messages {
 	 * @param WP_Post $post The message.
 	 */
 	public static function html( WP_Post $post ): string {
-		$html = (string) preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $post->post_content );
+		// A script or style goes with its code, even closed as `</script >` or not at all (older
+		// kses would leave the code as text).
+		$html = (string) preg_replace( '@<(script|style)\\b[^>]*>.*?(</\\1\\s*>|$)@si', '', $post->post_content );
 		$html = (string) preg_replace( '@</p>|<br\s*/?>@i', ' ', $html );
 		$html = wp_kses( $html, self::TAGS );
 		$html = (string) preg_replace_callback(
