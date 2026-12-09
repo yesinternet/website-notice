@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "website-notice/bar",
+	"title": "Website Notice",
+	"category": "theme",
+	"icon": "megaphone",
+	"description": "The announcements switched on for today: one as text, several as a slider.",
+	"keywords": [ "announcement", "notice", "promo", "bar" ],
+	"textdomain": "website-notice",
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"multiple": false,
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./style-index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./bar.js",
+	"viewScriptModule": "file:./view.js"
+}

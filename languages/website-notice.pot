@@ -1,0 +1,394 @@
+# Copyright (C) 2026 YES Internet
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Website Notice 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/website-notice\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T13:34:21+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: website-notice\n"
+
+#. Plugin Name of the plugin
+#: website-notice.php
+#: includes/PostType.php:153
+#: build/bar/index.js:1
+msgid "Website Notice"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: website-notice.php
+msgid "https://github.com/yesinternet/website-notice"
+msgstr ""
+
+#. Description of the plugin
+#: website-notice.php
+msgid "An accessible announcement bar above the site's header, for any theme: one message as text, several as a slider."
+msgstr ""
+
+#. Author of the plugin
+#: website-notice.php
+msgid "YES Internet"
+msgstr ""
+
+#. Author URI of the plugin
+#: website-notice.php
+msgid "https://yesinternet.gr/"
+msgstr ""
+
+#: includes/Admin/Editor.php:52
+msgid "The message, as shown in the bar, on one line. Only bold, italic, links and text colour are shown; images, headings and lists are left out."
+msgstr ""
+
+#: includes/Admin/Fields.php:44
+msgid "Message settings"
+msgstr ""
+
+#: includes/Admin/Fields.php:59
+msgid "Active"
+msgstr ""
+
+#: includes/Admin/Fields.php:60
+msgid "Shown in the bar while active and between its dates."
+msgstr ""
+
+#: includes/Admin/Fields.php:64
+msgid "From (optional)"
+msgstr ""
+
+#: includes/Admin/Fields.php:66
+msgid "Until (optional)"
+msgstr ""
+
+#. translators: %s: the site's time zone, e.g. Europe/Athens or UTC+3.
+#: includes/Admin/Fields.php:69
+#, php-format
+msgid "Empty: no limit. The message shows on both dates, in the site’s time zone (%s)."
+msgstr ""
+
+#: includes/Admin/Fields.php:72
+msgid "The end date is before the start date: the message won’t show."
+msgstr ""
+
+#: includes/Admin/Fields.php:101
+#: includes/PostType.php:152
+msgid "Message"
+msgstr ""
+
+#: includes/Admin/Fields.php:102
+msgid "Shown today"
+msgstr ""
+
+#: includes/Admin/Fields.php:127
+msgid "Yes"
+msgstr ""
+
+#: includes/Admin/Fields.php:127
+msgid "No"
+msgstr ""
+
+#. translators: 1: start date, 2: end date.
+#: includes/Admin/Fields.php:159
+#, php-format
+msgid "%1$s – %2$s"
+msgstr ""
+
+#. translators: %s: a date.
+#: includes/Admin/Fields.php:163
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#. translators: %s: a date.
+#: includes/Admin/Fields.php:167
+#, php-format
+msgid "Until %s"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:48
+#: includes/Admin/SettingsPage.php:106
+msgid "Website Notice settings"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:49
+#: includes/Admin/SettingsPage.php:199
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:108
+#: includes/Settings.php:209
+msgid "The text and background colours have a contrast ratio below 4.5:1, so some visitors may not be able to read the bar."
+msgstr ""
+
+#. translators: 1: the fewest seconds, 2: the most.
+#: includes/Admin/SettingsPage.php:137
+#, php-format
+msgid "How long each message shows when there are several, from %1$d to %2$d seconds."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:212
+msgid "At the top of every page"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:213
+msgid "Works with any theme that calls wp_body_open(), as almost all do. If the bar is also placed as a block, it shows only once."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:216
+msgid "Only where I place it"
+msgstr ""
+
+#. translators: 1: the shortcode, 2: the template tag.
+#: includes/Admin/SettingsPage.php:218
+#, php-format
+msgid "Block themes: add the Website Notice block to the header in Appearance → Editor. Classic themes: add %1$s to a page, or %2$s to a template."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:222
+msgid "Centre"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:223
+msgid "Start"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:226
+msgid "Small"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:227
+msgid "Normal"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:228
+msgid "Large"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:241
+msgid "Let visitors close the bar"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:242
+msgid "Remembered in their browser until the messages change."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:245
+msgid "Delete all messages when the plugin is deleted"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:246
+msgid "The settings are always deleted."
+msgstr ""
+
+#: includes/Block.php:68
+msgid "Website Notice can’t show the bar: its built files are missing. Install the plugin from the website-notice.zip of a release, not from GitHub’s “Download ZIP”."
+msgstr ""
+
+#: includes/Block.php:70
+msgid "Get the latest release"
+msgstr ""
+
+#: includes/Block.php:149
+msgid "Pause the messages"
+msgstr ""
+
+#: includes/Block.php:150
+msgid "Play the messages"
+msgstr ""
+
+#: includes/Block.php:170
+msgctxt "slide role description"
+msgid "message"
+msgstr ""
+
+#. translators: 1: the message's number, 2: how many messages there are.
+#: includes/Block.php:172
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: includes/Block.php:184
+msgid "Previous message"
+msgstr ""
+
+#: includes/Block.php:189
+msgid "Next message"
+msgstr ""
+
+#: includes/Block.php:193
+msgctxt "role description"
+msgid "carousel"
+msgstr ""
+
+#: includes/Block.php:194
+msgid "Announcements"
+msgstr ""
+
+#: includes/Block.php:224
+msgid "Close announcements"
+msgstr ""
+
+#: includes/PostType.php:117
+msgid "Name (only in this list)"
+msgstr ""
+
+#: includes/PostType.php:130
+#: includes/PostType.php:131
+#: includes/PostType.php:132
+#: includes/PostType.php:133
+#: includes/PostType.php:164
+msgid "Message updated."
+msgstr ""
+
+#: includes/PostType.php:135
+#: includes/PostType.php:163
+msgid "Message published."
+msgstr ""
+
+#: includes/PostType.php:136
+msgid "Message saved."
+msgstr ""
+
+#: includes/PostType.php:137
+msgid "Message submitted."
+msgstr ""
+
+#: includes/PostType.php:138
+#: includes/PostType.php:165
+msgid "Message scheduled."
+msgstr ""
+
+#: includes/PostType.php:139
+msgid "Message draft updated."
+msgstr ""
+
+#: includes/PostType.php:151
+#: includes/PostType.php:154
+msgid "Messages"
+msgstr ""
+
+#: includes/PostType.php:155
+#: includes/PostType.php:156
+msgid "Add New Message"
+msgstr ""
+
+#: includes/PostType.php:157
+msgid "Edit Message"
+msgstr ""
+
+#: includes/PostType.php:158
+msgid "New Message"
+msgstr ""
+
+#: includes/PostType.php:159
+msgid "View Message"
+msgstr ""
+
+#: includes/PostType.php:160
+msgid "Search Messages"
+msgstr ""
+
+#: includes/PostType.php:161
+msgid "No messages found."
+msgstr ""
+
+#: includes/PostType.php:162
+msgid "No messages found in Trash."
+msgstr ""
+
+#: includes/PostType.php:166
+msgid "Message reverted to draft."
+msgstr ""
+
+#: includes/RestController.php:52
+msgid "Sorry, you are not allowed to read messages."
+msgstr ""
+
+#. translators: %s: a setting's label, e.g. "Seconds per message".
+#: includes/Settings.php:202
+#, php-format
+msgid "%s: that value isn’t allowed, so the previous one was kept."
+msgstr ""
+
+#: includes/Settings.php:221
+msgid "Seconds per message"
+msgstr ""
+
+#: includes/Settings.php:222
+msgid "Placement"
+msgstr ""
+
+#: includes/Settings.php:223
+msgid "Background colour"
+msgstr ""
+
+#: includes/Settings.php:224
+msgid "Text colour"
+msgstr ""
+
+#: includes/Settings.php:225
+msgid "Alignment"
+msgstr ""
+
+#: includes/Settings.php:226
+msgid "Font size"
+msgstr ""
+
+#: includes/Settings.php:227
+msgid "Close button"
+msgstr ""
+
+#: includes/Settings.php:228
+msgid "Uninstall"
+msgstr ""
+
+#: includes/Updater.php:151
+msgid "The release details can’t be loaded from GitHub right now. Please try again later."
+msgstr ""
+
+#: includes/Updater.php:190
+msgid "The update could not be moved into the plugin’s folder."
+msgstr ""
+
+#: build/bar/index.js:1
+msgid "No message is shown today."
+msgstr ""
+
+#: build/bar/index.js:1
+msgid "Edit the messages"
+msgstr ""
+
+#: build/bar/block.json
+msgctxt "block title"
+msgid "Website Notice"
+msgstr ""
+
+#: build/bar/block.json
+msgctxt "block description"
+msgid "The announcements switched on for today: one as text, several as a slider."
+msgstr ""
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "announcement"
+msgstr ""
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "notice"
+msgstr ""
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "promo"
+msgstr ""
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "bar"
+msgstr ""

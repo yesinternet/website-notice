@@ -1,0 +1,394 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Website Notice 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/website-notice\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T13:18:04+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: website-notice\n"
+
+#. Plugin Name of the plugin
+#: website-notice.php
+#: includes/PostType.php:151
+#: build/bar/index.js:1
+msgid "Website Notice"
+msgstr "Website Notice"
+
+#. Plugin URI of the plugin
+#: website-notice.php
+msgid "https://github.com/yesinternet/website-notice"
+msgstr "https://github.com/yesinternet/website-notice"
+
+#. Description of the plugin
+#: website-notice.php
+msgid "An accessible announcement bar above the site's header, for any theme: one message as text, several as a slider."
+msgstr "Μια προσβάσιμη μπάρα ανακοινώσεων πάνω από την κεφαλίδα του ιστότοπου, για κάθε θέμα: ένα μήνυμα ως κείμενο, περισσότερα εναλλάξ."
+
+#. Author of the plugin
+#: website-notice.php
+msgid "YES Internet"
+msgstr "YES Internet"
+
+#. Author URI of the plugin
+#: website-notice.php
+msgid "https://yesinternet.gr/"
+msgstr "https://yesinternet.gr/"
+
+#: includes/Admin/Editor.php:52
+msgid "The message, as shown in the bar, on one line. Only bold, italic, links and text colour are shown; images, headings and lists are left out."
+msgstr "Το μήνυμα, όπως εμφανίζεται στη μπάρα, σε μία γραμμή. Εμφανίζονται μόνο έντονα, πλάγια, σύνδεσμοι και χρώμα κειμένου· εικόνες, επικεφαλίδες και λίστες παραλείπονται."
+
+#: includes/Admin/Fields.php:44
+msgid "Message settings"
+msgstr "Ρυθμίσεις μηνύματος"
+
+#: includes/Admin/Fields.php:59
+msgid "Active"
+msgstr "Ενεργό"
+
+#: includes/Admin/Fields.php:60
+msgid "Shown in the bar while active and between its dates."
+msgstr "Εμφανίζεται στη μπάρα όσο είναι ενεργό και μέσα στις ημερομηνίες του."
+
+#: includes/Admin/Fields.php:64
+msgid "From (optional)"
+msgstr "Από (προαιρετικά)"
+
+#: includes/Admin/Fields.php:66
+msgid "Until (optional)"
+msgstr "Έως (προαιρετικά)"
+
+#. translators: %s: the site's time zone, e.g. Europe/Athens or UTC+3.
+#: includes/Admin/Fields.php:69
+#, php-format
+msgid "Empty: no limit. The message shows on both dates, in the site’s time zone (%s)."
+msgstr "Κενό: χωρίς όριο. Το μήνυμα εμφανίζεται και τις δύο ημερομηνίες, στη ζώνη ώρας του ιστότοπου (%s)."
+
+#: includes/Admin/Fields.php:72
+msgid "The end date is before the start date: the message won’t show."
+msgstr "Η ημερομηνία λήξης είναι πριν από την ημερομηνία έναρξης: το μήνυμα δεν θα εμφανιστεί."
+
+#: includes/Admin/Fields.php:101
+#: includes/PostType.php:150
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: includes/Admin/Fields.php:102
+msgid "Shown today"
+msgstr "Εμφανίζεται σήμερα"
+
+#: includes/Admin/Fields.php:127
+msgid "Yes"
+msgstr "Ναι"
+
+#: includes/Admin/Fields.php:127
+msgid "No"
+msgstr "Όχι"
+
+#. translators: 1: start date, 2: end date.
+#: includes/Admin/Fields.php:159
+#, php-format
+msgid "%1$s – %2$s"
+msgstr "%1$s – %2$s"
+
+#. translators: %s: a date.
+#: includes/Admin/Fields.php:163
+#, php-format
+msgid "From %s"
+msgstr "Από %s"
+
+#. translators: %s: a date.
+#: includes/Admin/Fields.php:167
+#, php-format
+msgid "Until %s"
+msgstr "Έως %s"
+
+#: includes/Admin/SettingsPage.php:48
+#: includes/Admin/SettingsPage.php:106
+msgid "Website Notice settings"
+msgstr "Ρυθμίσεις Website Notice"
+
+#: includes/Admin/SettingsPage.php:49
+#: includes/Admin/SettingsPage.php:199
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: includes/Admin/SettingsPage.php:108
+#: includes/Settings.php:209
+msgid "The text and background colours have a contrast ratio below 4.5:1, so some visitors may not be able to read the bar."
+msgstr "Τα χρώματα κειμένου και φόντου έχουν λόγο αντίθεσης κάτω από 4,5:1, οπότε κάποιοι επισκέπτες μπορεί να μη διαβάζουν τη μπάρα."
+
+#. translators: 1: the fewest seconds, 2: the most.
+#: includes/Admin/SettingsPage.php:137
+#, php-format
+msgid "How long each message shows when there are several, from %1$d to %2$d seconds."
+msgstr "Πόση ώρα εμφανίζεται κάθε μήνυμα όταν είναι περισσότερα από ένα, από %1$d έως %2$d δευτερόλεπτα."
+
+#: includes/Admin/SettingsPage.php:212
+msgid "At the top of every page"
+msgstr "Στην κορυφή κάθε σελίδας"
+
+#: includes/Admin/SettingsPage.php:213
+msgid "Works with any theme that calls wp_body_open(), as almost all do. If the bar is also placed as a block, it shows only once."
+msgstr "Λειτουργεί με κάθε θέμα που καλεί τη wp_body_open(), όπως σχεδόν όλα. Αν η μπάρα έχει τοποθετηθεί και ως μπλοκ, εμφανίζεται μόνο μία φορά."
+
+#: includes/Admin/SettingsPage.php:216
+msgid "Only where I place it"
+msgstr "Μόνο όπου την τοποθετώ"
+
+#. translators: 1: the shortcode, 2: the template tag.
+#: includes/Admin/SettingsPage.php:218
+#, php-format
+msgid "Block themes: add the Website Notice block to the header in Appearance → Editor. Classic themes: add %1$s to a page, or %2$s to a template."
+msgstr "Θέματα μπλοκ: προσθέστε το μπλοκ Website Notice στην κεφαλίδα, από Εμφάνιση → Επεξεργαστής. Κλασικά θέματα: προσθέστε το %1$s σε μια σελίδα ή το %2$s σε ένα πρότυπο."
+
+#: includes/Admin/SettingsPage.php:222
+msgid "Centre"
+msgstr "Κέντρο"
+
+#: includes/Admin/SettingsPage.php:223
+msgid "Start"
+msgstr "Αρχή"
+
+#: includes/Admin/SettingsPage.php:226
+msgid "Small"
+msgstr "Μικρό"
+
+#: includes/Admin/SettingsPage.php:227
+msgid "Normal"
+msgstr "Κανονικό"
+
+#: includes/Admin/SettingsPage.php:228
+msgid "Large"
+msgstr "Μεγάλο"
+
+#: includes/Admin/SettingsPage.php:241
+msgid "Let visitors close the bar"
+msgstr "Οι επισκέπτες μπορούν να κλείνουν τη μπάρα"
+
+#: includes/Admin/SettingsPage.php:242
+msgid "Remembered in their browser until the messages change."
+msgstr "Το θυμάται ο φυλλομετρητής τους μέχρι να αλλάξουν τα μηνύματα."
+
+#: includes/Admin/SettingsPage.php:245
+msgid "Delete all messages when the plugin is deleted"
+msgstr "Διαγραφή όλων των μηνυμάτων όταν διαγράφεται το πρόσθετο"
+
+#: includes/Admin/SettingsPage.php:246
+msgid "The settings are always deleted."
+msgstr "Οι ρυθμίσεις διαγράφονται πάντα."
+
+#: includes/Block.php:149
+msgid "Pause the messages"
+msgstr "Παύση μηνυμάτων"
+
+#: includes/Block.php:150
+msgid "Play the messages"
+msgstr "Συνέχεια μηνυμάτων"
+
+#: includes/Block.php:170
+msgctxt "slide role description"
+msgid "message"
+msgstr "μήνυμα"
+
+#. translators: 1: the message's number, 2: how many messages there are.
+#: includes/Block.php:172
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d από %2$d"
+
+#: includes/Block.php:184
+msgid "Previous message"
+msgstr "Προηγούμενο μήνυμα"
+
+#: includes/Block.php:189
+msgid "Next message"
+msgstr "Επόμενο μήνυμα"
+
+#: includes/Block.php:193
+msgctxt "role description"
+msgid "carousel"
+msgstr "καρουζέλ"
+
+#: includes/Block.php:194
+msgid "Announcements"
+msgstr "Ανακοινώσεις"
+
+#: includes/Block.php:224
+msgid "Close announcements"
+msgstr "Κλείσιμο ανακοινώσεων"
+
+#: includes/PostType.php:115
+msgid "Name (only in this list)"
+msgstr "Όνομα (μόνο σε αυτή τη λίστα)"
+
+#: includes/PostType.php:128
+#: includes/PostType.php:129
+#: includes/PostType.php:130
+#: includes/PostType.php:131
+#: includes/PostType.php:162
+msgid "Message updated."
+msgstr "Το μήνυμα ενημερώθηκε."
+
+#: includes/PostType.php:133
+#: includes/PostType.php:161
+msgid "Message published."
+msgstr "Το μήνυμα δημοσιεύτηκε."
+
+#: includes/PostType.php:134
+msgid "Message saved."
+msgstr "Το μήνυμα αποθηκεύτηκε."
+
+#: includes/PostType.php:135
+msgid "Message submitted."
+msgstr "Το μήνυμα υποβλήθηκε."
+
+#: includes/PostType.php:136
+#: includes/PostType.php:163
+msgid "Message scheduled."
+msgstr "Το μήνυμα προγραμματίστηκε."
+
+#: includes/PostType.php:137
+msgid "Message draft updated."
+msgstr "Το πρόχειρο του μηνύματος ενημερώθηκε."
+
+#: includes/PostType.php:149
+#: includes/PostType.php:152
+msgid "Messages"
+msgstr "Μηνύματα"
+
+#: includes/PostType.php:153
+#: includes/PostType.php:154
+msgid "Add New Message"
+msgstr "Προσθήκη μηνύματος"
+
+#: includes/PostType.php:155
+msgid "Edit Message"
+msgstr "Επεξεργασία μηνύματος"
+
+#: includes/PostType.php:156
+msgid "New Message"
+msgstr "Νέο μήνυμα"
+
+#: includes/PostType.php:157
+msgid "View Message"
+msgstr "Προβολή μηνύματος"
+
+#: includes/PostType.php:158
+msgid "Search Messages"
+msgstr "Αναζήτηση μηνυμάτων"
+
+#: includes/PostType.php:159
+msgid "No messages found."
+msgstr "Δεν βρέθηκαν μηνύματα."
+
+#: includes/PostType.php:160
+msgid "No messages found in Trash."
+msgstr "Δεν βρέθηκαν μηνύματα στα διαγραμμένα."
+
+#: includes/PostType.php:164
+msgid "Message reverted to draft."
+msgstr "Το μήνυμα επέστρεψε σε πρόχειρο."
+
+#: includes/RestController.php:52
+msgid "Sorry, you are not allowed to read messages."
+msgstr "Δεν επιτρέπεται να διαβάσετε τα μηνύματα."
+
+#. translators: %s: a setting's label, e.g. "Seconds per message".
+#: includes/Settings.php:202
+#, php-format
+msgid "%s: that value isn’t allowed, so the previous one was kept."
+msgstr "%s: αυτή η τιμή δεν επιτρέπεται, οπότε κρατήθηκε η προηγούμενη."
+
+#: includes/Settings.php:221
+msgid "Seconds per message"
+msgstr "Δευτερόλεπτα ανά μήνυμα"
+
+#: includes/Settings.php:222
+msgid "Placement"
+msgstr "Θέση"
+
+#: includes/Settings.php:223
+msgid "Background colour"
+msgstr "Χρώμα φόντου"
+
+#: includes/Settings.php:224
+msgid "Text colour"
+msgstr "Χρώμα κειμένου"
+
+#: includes/Settings.php:225
+msgid "Alignment"
+msgstr "Στοίχιση"
+
+#: includes/Settings.php:226
+msgid "Font size"
+msgstr "Μέγεθος γραμμάτων"
+
+#: includes/Settings.php:227
+msgid "Close button"
+msgstr "Κουμπί κλεισίματος"
+
+#: includes/Settings.php:228
+msgid "Uninstall"
+msgstr "Απεγκατάσταση"
+
+#: includes/Updater.php:190
+msgid "The update could not be moved into the plugin’s folder."
+msgstr "Η ενημέρωση δεν μπόρεσε να μεταφερθεί στον φάκελο του πρόσθετου."
+
+#: build/bar/index.js:1
+msgid "No message is shown today."
+msgstr "Κανένα μήνυμα δεν εμφανίζεται σήμερα."
+
+#: build/bar/index.js:1
+msgid "Edit the messages"
+msgstr "Επεξεργασία μηνυμάτων"
+
+#: build/bar/block.json
+msgctxt "block title"
+msgid "Website Notice"
+msgstr "Website Notice"
+
+#: build/bar/block.json
+msgctxt "block description"
+msgid "The announcements switched on for today: one as text, several as a slider."
+msgstr "Οι ανακοινώσεις που είναι ενεργές σήμερα: μία ως κείμενο, περισσότερες εναλλάξ."
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "announcement"
+msgstr "ανακοίνωση"
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "notice"
+msgstr "ειδοποίηση"
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "promo"
+msgstr "προσφορά"
+
+#: build/bar/block.json
+msgctxt "block keyword"
+msgid "bar"
+msgstr "μπάρα"
+
+#: includes/Block.php:68
+msgid "Website Notice can’t show the bar: its built files are missing. Install the plugin from the website-notice.zip of a release, not from GitHub’s “Download ZIP”."
+msgstr "Το Website Notice δεν μπορεί να εμφανίσει τη μπάρα: λείπουν τα αρχεία της έκδοσης. Εγκαταστήστε το πρόσθετο από το website-notice.zip μιας έκδοσης, όχι από το «Download ZIP» του GitHub."
+
+#: includes/Block.php:70
+msgid "Get the latest release"
+msgstr "Λήψη της τελευταίας έκδοσης"
+
+#: includes/Updater.php:151
+msgid "The release details can’t be loaded from GitHub right now. Please try again later."
+msgstr "Τα στοιχεία της έκδοσης δεν μπορούν να φορτωθούν από το GitHub αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα."

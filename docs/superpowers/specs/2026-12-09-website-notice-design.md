@@ -87,7 +87,9 @@ No Composer at runtime: `vendor/` is dev tooling only. WordPress Coding Standard
 
 **Post type `website_notice`:** `public => false`, `show_ui => true`, `show_in_rest => true`,
 `show_in_menu => true` (menu "Website Notice", dashicon `megaphone`), `supports => title,
-editor, page-attributes` (`menu_order` is the Order field), `capability_type => post`,
+editor, page-attributes` (`menu_order` is the Order field), `capability_type => page` (a
+message shows on every page, so only Editors and Administrators manage messages; Authors and
+Contributors don't see the menu), REST reads need the same capability,
 `has_archive => false`, `rewrite => false`, `query_var => false`. Title placeholder: "Name (only
 in this list)". The title is a name for the admin list; the message is `post_content`.
 

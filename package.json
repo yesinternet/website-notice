@@ -1,0 +1,47 @@
+{
+	"name": "website-notice",
+	"version": "0.1.0",
+	"private": true,
+	"description": "An accessible announcement bar above the site's header, for any WordPress theme.",
+	"license": "GPL-2.0-or-later",
+	"files": [
+		"website-notice.php",
+		"functions.php",
+		"uninstall.php",
+		"includes",
+		"build",
+		"languages",
+		"readme.txt",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"lint:php": "composer run lint",
+		"lint:js": "wp-scripts lint-js src tests bin playwright.config.ts",
+		"lint:css": "wp-scripts lint-style \"src/**/*.css\"",
+		"lint": "npm run lint:php && npm run lint:js && npm run lint:css",
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/website-notice vendor/bin/phpunit",
+		"test:e2e": "playwright test",
+		"test:js": "node --test \"tests/js/*.test.mjs\"",
+		"make-pot": "wp-env run cli --env-cwd=wp-content/plugins/website-notice wp i18n make-pot . languages/website-notice.pot --exclude=node_modules,vendor,tests,src,bin,artifacts",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"set-version": "node bin/set-version.mjs"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.13.0",
+		"@playwright/test": "1.63.0",
+		"@wordpress/block-editor": "20.2.0",
+		"@wordpress/blocks": "17.3.0",
+		"@wordpress/components": "45.1.0",
+		"@wordpress/e2e-test-utils-playwright": "2.1.0",
+		"@wordpress/env": "12.3.0",
+		"@wordpress/i18n": "7.3.0",
+		"@wordpress/interactivity": "6.56.0",
+		"@wordpress/scripts": "36.0.0",
+		"@wordpress/server-side-render": "7.3.0",
+		"typescript": "6.0.3"
+	}
+}

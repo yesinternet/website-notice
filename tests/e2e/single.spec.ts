@@ -1,0 +1,107 @@
+/**
+ * No message: no bar. One message: plain text, its link underlined and tall enough to tap, the
+ * height variable right, readable focus, no axe violations.
+ */
+import { test, expect } from '@wordpress/e2e-test-utils-playwright';
+import {
+	BAR,
+	VISITOR,
+	createMessage,
+	expectNoAxeViolations,
+	heightVariable,
+	resetSite,
+	themeOf,
+} from './utils';
+
+test.use( { storageState: VISITOR } );
+
+test.describe( 'no message', () => {
+	test.beforeAll( async ( { requestUtils }, testInfo ) => {
+		await resetSite( requestUtils, themeOf( testInfo ) );
+		await createMessage( requestUtils, 'Switched off', { active: false } );
+	} );
+
+	test( 'no bar, no variable', async ( { page } ) => {
+		await page.goto( '/' );
+		await expect( page.locator( BAR ) ).toHaveCount( 0 );
+		expect( await heightVariable( page ) ).toBe( '' );
+	} );
+} );
+
+test.describe( 'one message', () => {
+	test.beforeAll( async ( { requestUtils }, testInfo ) => {
+		await resetSite( requestUtils, themeOf( testInfo ) );
+		await createMessage(
+			requestUtils,
+			'One message, long enough to wrap onto a second line on a narrow phone screen, <a href="/">read more</a>'
+		);
+	} );
+
+	test( 'plain text, no slider', async ( { page } ) => {
+		await page.goto( '/' );
+		const bar = page.locator( BAR );
+		await expect( bar ).toHaveCount( 1 );
+		await expect( bar ).toContainText( /^One message, long enough/ );
+		await expect(
+			page.getByRole( 'region', { name: 'Announcements' } )
+		).toHaveCount( 0 );
+		await expect( bar.getByRole( 'button' ) ).toHaveCount( 0 );
+	} );
+
+	test( 'the link is underlined and at least 24 px tall', async ( {
+		page,
+	} ) => {
+		await page.goto( '/' );
+		const link = page.locator( BAR ).getByRole( 'link', {
+			name: 'read more',
+		} );
+		await expect( link ).toHaveCSS( 'text-decoration-line', 'underline' );
+		const box = await link.boundingBox();
+		expect( box!.height ).toBeGreaterThanOrEqual( 24 );
+	} );
+
+	test( 'Review Focus 1: a focused link stays readable', async ( {
+		page,
+	} ) => {
+		await page.goto( '/' );
+		const bar = page.locator( BAR );
+		const link = bar.getByRole( 'link', { name: 'read more' } );
+		await link.focus();
+		const colours = await link.evaluate( ( element ) => ( {
+			background: getComputedStyle( element ).backgroundColor,
+			color: getComputedStyle( element ).color,
+			barColor: getComputedStyle(
+				element.closest( '.wp-block-website-notice-bar' )!
+			).color,
+		} ) );
+		expect( colours.background ).toBe( 'rgba(0, 0, 0, 0)' );
+		expect( colours.color ).toBe( colours.barColor );
+	} );
+
+	test( 'the height variable follows the bar', async ( { page } ) => {
+		await page.setViewportSize( { width: 1280, height: 800 } );
+		await page.goto( '/' );
+		const bar = page.locator( BAR );
+		await expect( bar ).toHaveAttribute( 'data-website-notice-ready', '' );
+		const wide = ( await bar.boundingBox() )!.height;
+		expect( parseFloat( await heightVariable( page ) ) ).toBeCloseTo(
+			wide,
+			0
+		);
+
+		await page.setViewportSize( { width: 320, height: 800 } );
+		await expect
+			.poll( async () => parseFloat( await heightVariable( page ) ) )
+			.toBeGreaterThan( wide );
+		const narrow = ( await bar.boundingBox() )!.height;
+		expect( parseFloat( await heightVariable( page ) ) ).toBeCloseTo(
+			narrow,
+			0
+		);
+	} );
+
+	test( 'axe', async ( { page } ) => {
+		await page.goto( '/' );
+		await expectNoAxeViolations( page );
+	} );
+} );
