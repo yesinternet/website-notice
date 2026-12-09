@@ -7,3 +7,4 @@
 /artifacts/
 /.cache/
 /.superpowers/
+/.phpunit.result.cache
