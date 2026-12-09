@@ -54,7 +54,7 @@ final class Block_Test extends WP_UnitTestCase {
 		$this->assertSame( '', $this->bar() );
 		$this->assertFalse( wp_style_is( Block::STYLE, 'enqueued' ) );
 		$this->assertFalse( wp_script_is( Block::SCRIPT, 'enqueued' ) );
-		$this->assertNotContains( Block::MODULE, wp_script_modules()->get_queue() );
+		$this->assertFalse( $this->module_enqueued() );
 	}
 
 	/**
@@ -75,7 +75,7 @@ final class Block_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'website-notice__close', $html );
 		$this->assertTrue( wp_style_is( Block::STYLE, 'enqueued' ) );
 		$this->assertTrue( wp_script_is( Block::SCRIPT, 'enqueued' ) );
-		$this->assertNotContains( Block::MODULE, wp_script_modules()->get_queue() );
+		$this->assertFalse( $this->module_enqueued() );
 	}
 
 	/**
@@ -109,7 +109,7 @@ final class Block_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( ' inert', $slides[0][0] );
 		$this->assertMatchesRegularExpression( '#\sinert[\s>=]#', $slides[0][1] );
 		$this->assertStringContainsString( 'data-wp-bind--inert="!state.isCurrent"', $slides[0][1] );
-		$this->assertContains( Block::MODULE, wp_script_modules()->get_queue() );
+		$this->assertTrue( $this->module_enqueued() );
 	}
 
 	/**
@@ -191,6 +191,20 @@ final class Block_Test extends WP_UnitTestCase {
 			$this->assertMatchesRegularExpression( '#^<svg class="website-notice__icon"[^>]* aria-hidden="true" focusable="false">.+</svg>$#', Icons::svg( $name ), $name );
 		}
 		$this->assertSame( '', Icons::svg( 'unknown' ) );
+	}
+
+	/**
+	 * Whether the slider's module is enqueued. WP_Script_Modules::get_queue() is new in 6.9;
+	 * before it, the flag is on the registered module.
+	 */
+	private function module_enqueued(): bool {
+		$modules = wp_script_modules();
+		if ( method_exists( $modules, 'get_queue' ) ) {
+			return in_array( Block::MODULE, $modules->get_queue(), true );
+		}
+		$registered = ( new \ReflectionProperty( $modules, 'registered' ) );
+		$registered->setAccessible( true );
+		return ! empty( $registered->getValue( $modules )[ Block::MODULE ]['enqueue'] );
 	}
 
 	/**

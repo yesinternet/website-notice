@@ -172,8 +172,8 @@ final class Messages_Test extends WP_UnitTestCase {
 		$html = Messages::html( $post );
 
 		$this->assertStringContainsString( 'Sale &amp; <strong>more</strong> <em>today</em>', $html );
-		// kses writes the attributes in its own order.
-		$this->assertStringContainsString( '<a href="https://example.com/" rel="noopener" target="_blank">site</a>', $html );
+		// Newer kses sorts the attributes; older keeps them as written.
+		$this->assertMatchesRegularExpression( '#<a href="https://example\.com/" (target="_blank" rel="noopener"|rel="noopener" target="_blank")>site</a>#', $html );
 		$this->assertStringContainsString( 'list', $html );
 		foreach ( array( '<h2', '<script', 'alert(1)', 'p{}', '<img', 'onerror', 'javascript:', 'onclick', '<ul', '<li' ) as $gone ) {
 			$this->assertStringNotContainsString( $gone, $html, $gone );

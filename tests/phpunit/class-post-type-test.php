@@ -17,6 +17,17 @@ use WP_UnitTestCase;
 final class Post_Type_Test extends WP_UnitTestCase {
 
 	/**
+	 * The type and its fields, as `init` registers them: older versions of WordPress's test
+	 * library unregister every meta key after each test.
+	 */
+	public function set_up(): void {
+		parent::set_up();
+		if ( ! registered_meta_key_exists( 'post', PostType::ACTIVE, PostType::NAME ) ) {
+			PostType::register();
+		}
+	}
+
+	/**
 	 * Private (no front-end page), in the admin and the REST API, with an order field.
 	 */
 	public function test_registered_private_with_admin_and_rest(): void {

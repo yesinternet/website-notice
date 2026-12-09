@@ -45,11 +45,10 @@ final class Uninstall {
 		if ( is_array( $settings ) && ! empty( $settings['delete_on_uninstall'] ) ) {
 			$ids = get_posts(
 				array(
-					'post_type'        => PostType::NAME,
-					'post_status'      => array_keys( get_post_stati() ),
-					'numberposts'      => -1,
-					'fields'           => 'ids',
-					'suppress_filters' => true,
+					'post_type'   => PostType::NAME,
+					'post_status' => array_keys( get_post_stati() ),
+					'numberposts' => -1,
+					'fields'      => 'ids',
 				)
 			);
 			foreach ( $ids as $id ) {
