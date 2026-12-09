@@ -25,6 +25,7 @@ final class Plugin {
 		Admin\Fields::init();
 		Admin\Editor::init();
 		Admin\SettingsPage::init();
+		Updater::init();
 		add_action( 'init', array( self::class, 'load_textdomain' ) );
 	}
 
