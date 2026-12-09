@@ -13,7 +13,8 @@ their tests). Never edit the Evathlon repo.
 
 **Done means:** the plugin activates on a fresh site with Twenty Twenty-Five (block) or Twenty
 Twenty-One (classic); messages show and rotate as described here; every PHPUnit and Playwright
-test passes on both themes; PHPCS, ESLint and Stylelint are clean; Plugin Check reports no errors.
+test passes on both themes; PHPCS, ESLint and Stylelint are clean; Plugin Check reports no errors other than the expected
+updater findings (§3.10); a tagged release installs as an update from the site's backend.
 
 ## 2. Decisions
 
@@ -28,7 +29,8 @@ test passes on both themes; PHPCS, ESLint and Stylelint are clean; Plugin Check 
 | Block | `website-notice/bar` (wrapper class `wp-block-website-notice-bar`) |
 | CSS classes | BEM under `website-notice__…` |
 | CSS custom properties | `--website-notice-…` |
-| Distribution | WordPress.org: `readme.txt`, plugin guidelines, Plugin Check clean |
+| Distribution | Public GitHub repo `github.com/yesinternet/website-notice`; not on WordPress.org for now, but written to its guidelines (`readme.txt`, Plugin Check) so it can be submitted later |
+| Updates | From GitHub Releases through the site's backend (Dashboard → Updates, Plugins screen, auto-updates), via core's `Update URI` header and a small built-in `Updater` (§3.10). No third-party library |
 | Minimums | WordPress 6.8, PHP 8.1 |
 | Rendering | One dynamic, interactive block renders the bar everywhere (approach A) |
 | Block-theme placement | Automatic by default; a setting limits it to where the block or shortcode is placed |
@@ -39,7 +41,7 @@ test passes on both themes; PHPCS, ESLint and Stylelint are clean; Plugin Check 
 | Dismiss | Optional setting, off by default; remembered in `localStorage` until the messages change |
 | Sticky headers | `--website-notice-height` on `<html>` only; no sticky-bar setting |
 | Multilingual | None for now (no Polylang/WPML code). The plugin itself is translatable; Greek first |
-| Uninstall | Option always deleted; messages deleted only if a setting says so (off by default) |
+| Uninstall | Option and update cache always deleted; messages deleted only if a setting says so (off by default) |
 | Tests | wp-env; PHPUnit; Playwright + axe on Twenty Twenty-Five and Twenty Twenty-One |
 
 ## 3. Architecture
@@ -57,6 +59,7 @@ includes/
   Block.php                   Registers website-notice/bar; render for 0 / 1 / several messages
   Placement.php               wp_body_open (auto), shortcode, template tag, dismiss head script
   Icons.php                   Inline SVGs: previous, next, pause, play, close
+  Updater.php                 Updates from GitHub Releases (§3.10)
   Admin/Fields.php            "Message settings" box, save, list columns
   Admin/Editor.php            Classic editor for the type, help note
   Admin/SettingsPage.php      Website Notice → Settings
@@ -72,7 +75,8 @@ languages/                    .pot, el .po/.mo, el JSON for JS strings
 tests/phpunit/                bootstrap.php, one test class per unit
 tests/e2e/                    Playwright specs, fixtures (create/delete messages via REST)
 .wp-env.json  composer.json  package.json  phpcs.xml.dist  phpunit.xml.dist
-playwright.config.ts  .github/workflows/ci.yml  readme.txt  README.md  .distignore
+playwright.config.ts  .github/workflows/ci.yml  .github/workflows/release.yml
+readme.txt  README.md  CHANGELOG.md  .distignore
 ```
 
 One class per file; the autoloader maps `WebsiteNotice\Admin\Fields` to `includes/Admin/Fields.php`.
@@ -246,7 +250,7 @@ hidden but keep their space, so nothing moves when scripts arrive.
 `uninstall.php`: guard on `WP_UNINSTALL_PLUGIN`. For each site (multisite: `get_sites`,
 `switch_to_blog`): read the option; if `delete_on_uninstall` is true, delete every
 `website_notice` post in any status with `wp_delete_post( $id, true )` (which deletes its meta);
-then delete the option.
+then delete the option and the `website_notice_update` site transient.
 
 ### 3.9 Errors and edge cases
 
@@ -258,6 +262,59 @@ then delete the option.
 - `localStorage` unavailable: the bar is treated as not dismissed.
 - A message whose cleaned text is empty (only an image, say) does not show, and its "Shown today"
   says No.
+
+### 3.10 Updates from GitHub (`Updater`)
+
+**Header:** `Update URI: https://github.com/yesinternet/website-notice` in `website-notice.php`.
+Core (WordPress 5.8+) then never matches the plugin to a WordPress.org plugin of the same slug,
+and asks the `update_plugins_github.com` filter instead.
+
+**`Updater`** (hooked on `init`, admin and cron alike, since auto-updates run in cron):
+
+- `update_plugins_github.com` filter (`$update, $plugin_data, $plugin_file, $locales`): only for
+  `plugin_basename( WEBSITE_NOTICE_FILE )`; any other plugin's `$update` is returned untouched.
+- Reads the latest release from `https://api.github.com/repos/yesinternet/website-notice/releases/latest`
+  with `wp_safe_remote_get` (timeout 10 s, `Accept: application/vnd.github+json`, a generic
+  `User-Agent: WebsiteNotice/{version}`; no site details sent). No token: the repo is public.
+- Caches the parsed result in the site transient `website_notice_update` for 12 hours, and a
+  failure (network error, non-200, bad JSON) for 1 hour, so the unauthenticated rate limit of 60
+  requests per hour per IP is never a problem. Core's "Check again" button
+  (`force-check`) clears the cache.
+- From the release: `tag_name` with a leading `v` removed is the version; the asset named
+  exactly `website-notice.zip` is the package; drafts and pre-releases are ignored (the
+  `latest` endpoint already skips them). The package URL must start with
+  `https://github.com/yesinternet/website-notice/releases/download/`; otherwise no update.
+- Returns `{ id, slug: website-notice, version, url (release page), package, requires: 6.8,
+  requires_php: 8.1, tested }` when the version is newer (`version_compare`), else the
+  "no update" shape with the current version, so the plugin shows auto-update controls. `tested`
+  and `requires*` come from a `Tested up to` / `Requires at least` / `Requires PHP` block that
+  the release workflow writes into the release body; missing values fall back to the installed
+  plugin's headers.
+- `plugins_api` filter for `plugin_information` and slug `website-notice`: the "View details"
+  modal shows name, version, author, requirements, the release notes as the Changelog section
+  (Markdown rendered to safe HTML: headings, lists, links, code, via a tiny converter then
+  `wp_kses_post`), and the download link. Other slugs pass through.
+- `upgrader_source_selection`: if the unzipped folder isn't named `website-notice`, rename it,
+  so an update never lands in a second folder.
+
+**Release workflow** (`.github/workflows/release.yml`, on a pushed tag `v*`):
+
+1. Fail unless the tag equals the `Version:` header, `WEBSITE_NOTICE_VERSION`, `readme.txt`'s
+   `Stable tag` and `package.json`'s version.
+2. Install, build, run the linters and PHPUnit.
+3. `npm run plugin-zip` builds `website-notice.zip` with a single top-level folder
+   `website-notice/` (built assets, `languages/`, no dev files: `.distignore` / `package.json`
+   `files`); the workflow checks that with `unzip -l`.
+4. Create the GitHub release for the tag with the matching `CHANGELOG.md` section and the
+   requirements block as its body, and the zip as its asset.
+
+**Releasing** (documented in `README.md`): bump the version in the four places (`npm run
+version -- 1.2.0` does it), add a `CHANGELOG.md` section, commit, tag `v1.2.0`, push the tag.
+Sites see the update within 12 hours, or at once with "Check again".
+
+**WordPress.org later:** the guidelines forbid self-updating from elsewhere, so a WordPress.org
+build drops `Updater.php` and the `Update URI` header. Plugin Check's updater findings are
+expected until then.
 
 ## 4. Accessibility and performance (WCAG 2.2 AA)
 
@@ -283,7 +340,8 @@ JSON files. (WordPress.org language packs take over once published.)
 - `phpcs.xml.dist`: WordPress ruleset, prefixes `website_notice`/`WebsiteNotice`, text domain.
 - `package.json`: `@wordpress/scripts`, `@wordpress/env`, `@playwright/test`,
   `@axe-core/playwright`. Scripts: `build`, `start`, `lint:php`, `lint:js`, `lint:css`, `lint`,
-  `env:start`, `test:php`, `test:e2e`, `make-pot`, `plugin-zip`.
+  `env:start`, `test:php`, `test:e2e`, `make-pot`, `plugin-zip`, `version` (sets the version in the
+  plugin header, the constant, `readme.txt` and `package.json`).
 - `.wp-env.json`: PHP 8.1, core latest, themes Twenty Twenty-Five and Twenty Twenty-One, this
   plugin mapped in; the tests site used by PHPUnit and Playwright.
 - `.github/workflows/ci.yml`: lint; PHPUnit on PHP 8.1 and the latest PHP; Playwright e2e on
@@ -313,7 +371,14 @@ JSON files. (WordPress.org language packs take over once published.)
   capability; columns order and content; dates formatted.
 - `Admin\Editor`: block editor off for the type only; help text only on its screen.
 - `PostType`: registered with the arguments in §3.2; meta in REST with sanitising.
-- Uninstall: option deleted; messages kept or deleted per the setting.
+- Uninstall: option and update transient deleted; messages kept or deleted per the setting.
+- `Updater` (GitHub mocked with `pre_http_request`): newer release gives an update with the
+  right package; same or older gives the no-update shape; API error, non-200, bad JSON, missing
+  asset or a package URL off the repo give no update and a 1-hour cache; cache reused within
+  12 hours, cleared by `force-check`; another plugin's `$update` untouched; `plugins_api` details
+  for our slug only, release notes sanitised; source folder renamed to `website-notice`.
+- Release workflow: a script test that the version check fails on a mismatch and the zip has
+  one `website-notice/` folder.
 
 **Playwright + axe**, every spec run on Twenty Twenty-Five and Twenty Twenty-One (two projects):
 
@@ -330,5 +395,5 @@ JSON files. (WordPress.org language packs take over once published.)
 
 ## 8. Out of scope
 
-Multilingual plugins, per-message colours, a sticky-bar setting, scheduling by time of day,
+Private-repo tokens, beta/pre-release channels, WordPress.org publishing, multilingual plugins, per-message colours, a sticky-bar setting, scheduling by time of day,
 targeting by page or visitor, analytics.
