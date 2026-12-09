@@ -24,6 +24,7 @@ final class Plugin {
 		Placement::init();
 		Admin\Fields::init();
 		Admin\Editor::init();
+		Admin\SettingsPage::init();
 		add_action( 'init', array( self::class, 'load_textdomain' ) );
 	}
 
