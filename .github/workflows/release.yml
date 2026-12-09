@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: The tag matches every version in the plugin
+        run: node bin/release.mjs check "$GITHUB_REF_NAME"
+      - run: composer install --no-progress
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm run test:js
+      - run: npm run env:start
+      - run: npm run test:php
+      - run: npm run plugin-zip
+      - name: The zip holds one website-notice/ folder with the built block and no dev files
+        run: |
+          test "$(unzip -Z1 website-notice.zip | cut -d/ -f1 | sort -u)" = "website-notice"
+          unzip -Z1 website-notice.zip | grep -qx 'website-notice/build/bar/block.json'
+          unzip -Z1 website-notice.zip | grep -qx 'website-notice/website-notice.php'
+          ! unzip -Z1 website-notice.zip | grep -E '^website-notice/(node_modules|vendor|tests|src|bin)/'
+      - run: node bin/release.mjs notes "${GITHUB_REF_NAME#v}" > notes.md
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" website-notice.zip --title "Website Notice ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
