@@ -19,6 +19,7 @@ final class Plugin {
 	 */
 	public static function init(): void {
 		PostType::init();
+		Settings::init();
 		add_action( 'init', array( self::class, 'load_textdomain' ) );
 	}
 
