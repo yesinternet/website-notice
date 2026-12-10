@@ -45,9 +45,9 @@
 	};
 
 	/*
-	 * With the animation on, the bar slides up before it goes (the stylesheet's .is-leaving),
-	 * unless the visitor asks for less motion. A timer closes it even if a theme removed the
-	 * animation, so no animationend ever comes.
+	 * With the animation on, the bar folds up from its height before it goes (the stylesheet's
+	 * .is-leaving), unless the visitor asks for less motion. A timer closes it even if a theme
+	 * removed the animation, so no animationend ever comes.
 	 */
 	const slideUp = ( done ) => {
 		if (
@@ -73,6 +73,10 @@
 			}
 		} );
 		window.setTimeout( finish, 500 );
+		bar.style.setProperty(
+			'--website-notice-closing-height',
+			`${ bar.getBoundingClientRect().height }px`
+		);
 		bar.classList.remove( 'is-entering' );
 		bar.classList.add( 'is-leaving' );
 	};

@@ -211,11 +211,14 @@ in the inserter.
 - `prefers-reduced-motion: reduce`: no transition, pause button `display: none`.
 - `.website-notice-dismissed .wp-block-website-notice-bar { display: none; }`
 - Slide (setting `animate`): the bar gets `is-animated`, and on the homepage (`is_front_page()`)
-  `is-entering` too. Under `prefers-reduced-motion: no-preference` only, `is-entering` runs
-  `website-notice-in` (0.4s: `translateY(-100%)` with `clip-path: inset(100% 0 0 0)` to rest),
-  so the bar slides into its own reserved space: no layout shift, never over what is above it.
-  On close, `bar.js` adds `is-leaving` (`website-notice-out`, 0.3s, the reverse) and hides the
-  bar on `animationend` or after 500 ms.
+  `is-entering` too. Under `prefers-reduced-motion: no-preference` only, the bar stays put
+  with its background from the first paint, and each of its children runs `website-notice-in`
+  (0.4s: `translateY(-100%)` with `clip-path: inset(100% 0 0 0)` to rest): the content slides
+  into the bar, no layout shift, and the page behind never shows through (moving the whole bar
+  left its reserved space empty, a white strip above a dark header). On close, `bar.js` sets
+  `--website-notice-closing-height` to the bar's height and adds `is-leaving`
+  (`website-notice-out`, 0.3s: `overflow: hidden`, height and block padding to 0, so the page
+  follows it up after the click), then hides the bar on `animationend` or after 500 ms.
 
 **`view.js`** (script module): Evathlon's `view.js` with the store renamed to `website-notice`.
 Rotation stops while hovered, while focus is inside, after the pause button, and with reduced

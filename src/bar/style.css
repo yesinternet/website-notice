@@ -193,18 +193,20 @@
 }
 
 /*
- * The optional slide. The bar's space is there from the first paint, so the
- * page never moves: the bar slides down into it from above, clipped to it, so
- * it never covers what is above it (a placed bar, below a header). Closing
- * slides it back up; then the space closes.
+ * The optional slide. The bar, with its colour, is in place from the first
+ * paint, so the page never moves and nothing behind it shows: its content
+ * slides down into it, each part clipped to its own place. Closing folds the
+ * bar up from the height bar.js measured, and the page follows it (after a
+ * click, so not a layout shift).
  */
 @media (prefers-reduced-motion: no-preference) {
 
-	.wp-block-website-notice-bar.is-entering {
+	.wp-block-website-notice-bar.is-entering > * {
 		animation: website-notice-in 0.4s ease-out backwards;
 	}
 
 	.wp-block-website-notice-bar.is-leaving {
+		overflow: hidden;
 		animation: website-notice-out 0.3s ease-in forwards;
 	}
 }
@@ -219,9 +221,13 @@
 
 @keyframes website-notice-out {
 
+	from {
+		height: var(--website-notice-closing-height);
+	}
+
 	to {
-		transform: translateY(-100%);
-		clip-path: inset(100% 0 0 0);
+		height: 0;
+		padding-block: 0;
 	}
 }
 

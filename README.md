@@ -50,7 +50,7 @@ Settings → Background colour, Text colour, Alignment, Font size (in pixels; em
 
 The bar inherits the theme's font. Links take the text's colour and are always underlined.
 
-Settings → Animation → "Slide in from the top on the homepage": each time the homepage opens, the bar slides down into its space (the page below never moves), and when a visitor closes it, it slides back up on any page. Visitors who ask their device for less motion see no animation. The bar has `is-animated` while the setting is on and `is-entering` on the homepage.
+Settings → Animation → "Slide in from the top on the homepage": each time the homepage opens, the bar is in place with its colour from the first paint and its message slides down into it (the page below never moves); when a visitor closes it, the bar folds up on any page. Visitors who ask their device for less motion see no animation. The bar has `is-animated` while the setting is on and `is-entering` on the homepage.
 
 ## Sticky headers
 
