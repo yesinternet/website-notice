@@ -4,7 +4,7 @@ Tags: announcement, notice bar, top bar, promo bar, banner
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,13 @@ Editors and Administrators: a message shows on every page, so messages use the p
 Use `var(--website-notice-height, 0px)`. See README.md on GitHub.
 
 == Changelog ==
+
+= 0.2.0 =
+* Font size in pixels (empty follows the theme). A Small or Large size saved by 0.1.0 is dropped.
+* Line height setting, default 1 (it was 1.4). No padding around the message text.
+* Optional slide-in from the top on the homepage.
+* The message editor offers only the formatting the bar shows; no media button.
+* Fix: struck-through text now shows in the bar.
 
 = 0.1.0 =
 * First release.

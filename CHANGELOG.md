@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Font size in pixels (empty follows the theme's size). A Small or Large size saved by 0.1.0 is dropped, so the bar follows the theme's size until a size is entered.
 - Line height setting, default 1 (it was 1.4).
