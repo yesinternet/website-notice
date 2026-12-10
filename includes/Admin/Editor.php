@@ -30,8 +30,8 @@ final class Editor {
 	}
 
 	/**
-	 * A message's editor: no media or full screen, one row of buttons, and a Text tab with bold, italic and
-	 * link (its strikethrough writes <del>, which the bar drops). Filters `wp_editor_settings`.
+	 * A message's editor: no media or full screen, one row of buttons, and a Text tab with bold,
+	 * italic, link and strikethrough. Filters `wp_editor_settings`.
 	 *
 	 * @param array<string, mixed> $settings  The editor's settings.
 	 * @param string               $editor_id The editor's ID.
@@ -52,7 +52,7 @@ final class Editor {
 			'toolbar3' => '',
 			'toolbar4' => '',
 		);
-		$settings['quicktags']           = array( 'buttons' => 'strong,em,link' );
+		$settings['quicktags']           = array( 'buttons' => 'strong,em,link,del' );
 		return $settings;
 	}
 

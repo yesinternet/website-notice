@@ -194,6 +194,22 @@ final class Messages_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Struck-through text stays: the classic editor's Strikethrough writes <del> (and the Text
+	 * tab's del button adds a datetime), pasted text often has <s>.
+	 */
+	public function test_strikethrough_is_kept(): void {
+		$post = get_post(
+			$this->message(
+				'Name',
+				array(),
+				array( 'post_content' => 'Was <del datetime="2026-12-10T10:00:00+00:00">€50</del>, <s>€45</s>, now €30' )
+			)
+		);
+
+		$this->assertSame( 'Was <del>€50</del>, <s>€45</s>, now €30', Messages::html( $post ) );
+	}
+
+	/**
 	 * A script or style closed sloppily, or not at all, still goes with its code: it never shows
 	 * as text in the bar.
 	 */

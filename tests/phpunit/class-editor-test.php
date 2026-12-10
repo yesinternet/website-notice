@@ -61,7 +61,7 @@ final class Editor_Test extends WP_UnitTestCase {
 		$this->assertFalse( $settings['_content_editor_dfw'] );
 		$this->assertSame( 'bold,italic,underline,strikethrough,forecolor,link', $settings['tinymce']['toolbar1'] );
 		$this->assertSame( '', $settings['tinymce']['toolbar2'] );
-		$this->assertSame( 'strong,em,link', $settings['quicktags']['buttons'] );
+		$this->assertSame( 'strong,em,link,del', $settings['quicktags']['buttons'] );
 	}
 
 	/**

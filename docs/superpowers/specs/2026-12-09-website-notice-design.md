@@ -37,7 +37,7 @@ updater findings (§3.10); a tagged release installs as an update from the site'
 | Classic-theme placement | Automatic at `wp_body_open`; for themes that never call it, a documented template tag and shortcode. No JavaScript that moves the bar |
 | Appearance settings | Background, text colour, alignment, font size (px), line height, optional slide-in on the homepage. No colour per message |
 | Message editor | The full classic editor (untrimmed); block editor off for the type |
-| Output HTML | `a` (href, target, rel), `strong`, `em`, `b`, `i`, `span` (style limited to `color`, `background-color`, `text-decoration`) |
+| Output HTML | `a` (href, target, rel), `strong`, `em`, `b`, `i`, `del` and `s` (no attributes; the classic editor's Strikethrough writes `del`), `span` (style limited to `color`, `background-color`, `text-decoration`) |
 | Dismiss | Optional setting, off by default; remembered in `localStorage` until the messages change |
 | Sticky headers | `--website-notice-height` on `<html>` only; no sticky-bar setting |
 | Multilingual | None for now (no Polylang/WPML code). The plugin itself is translatable; Greek first |
@@ -241,7 +241,7 @@ hidden but keep their space, so nothing moves when scripts arrive.
 - **`Admin\Editor`:** `use_block_editor_for_post_type` returns false for `website_notice`. The
   classic editor (`wp_editor_settings`, the message's `content` editor only) has one row: Bold,
   Italic, Underline, Strikethrough, Text colour, Link; no media button, drag-and-drop upload or
-  full screen; the Text tab keeps b, i and link. Under the title, help: "The message, as shown
+  full screen; the Text tab keeps b, i, link and del. Under the title, help: "The message, as shown
   in the bar, on one line. Only bold, italic, underline, strikethrough, links and text colour
   are shown; images, headings and lists are left out."
 - **`Admin\Fields`:** replaces the Custom Fields box with "Message settings": Active checkbox

@@ -41,7 +41,7 @@ test( 'a message has only the buttons the bar shows', async ( {
 					( button ) => ( button as HTMLInputElement ).value
 				)
 			)
-	).toEqual( [ 'b', 'i', 'link' ] );
+	).toEqual( [ 'b', 'i', 'link', 'del' ] );
 	// The editor remembers the tab: back to Visual for the next test.
 	await page.locator( '#content-tmce' ).click();
 } );
