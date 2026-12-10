@@ -19,6 +19,8 @@ export const DEFAULTS = {
 	align: 'center',
 	font_size: 0,
 	line_height: 1,
+	padding_vertical: '' as number | string,
+	padding_horizontal: '' as number | string,
 	animate: false,
 	dismissible: false,
 	delete_on_uninstall: false,

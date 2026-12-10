@@ -84,6 +84,8 @@ final class SettingsPage {
 			'align'               => 'radios',
 			'font_size'           => 'number',
 			'line_height'         => 'number',
+			'padding_vertical'    => 'number',
+			'padding_horizontal'  => 'number',
 			'animate'             => 'checkbox',
 			'dismissible'         => 'checkbox',
 			'delete_on_uninstall' => 'checkbox',
@@ -211,7 +213,7 @@ final class SettingsPage {
 	 */
 	private static function numbers(): array {
 		return array(
-			'seconds'     => array(
+			'seconds'            => array(
 				Settings::SECONDS_MIN,
 				Settings::SECONDS_MAX,
 				'1',
@@ -219,7 +221,7 @@ final class SettingsPage {
 				/* translators: 1: the fewest seconds, 2: the most. */
 				sprintf( __( 'How long each message shows when there are several, from %1$d to %2$d seconds.', 'website-notice' ), Settings::SECONDS_MIN, Settings::SECONDS_MAX ),
 			),
-			'font_size'   => array(
+			'font_size'          => array(
 				Settings::FONT_SIZE_MIN,
 				Settings::FONT_SIZE_MAX,
 				'1',
@@ -228,13 +230,29 @@ final class SettingsPage {
 				/* translators: 1: the smallest size, 2: the largest, in pixels. */
 				sprintf( __( 'From %1$d to %2$d pixels. Leave it empty to use the theme’s text size.', 'website-notice' ), Settings::FONT_SIZE_MIN, Settings::FONT_SIZE_MAX ),
 			),
-			'line_height' => array(
+			'line_height'        => array(
 				Settings::LINE_HEIGHT_MIN,
 				Settings::LINE_HEIGHT_MAX,
 				'0.1',
 				'',
 				/* translators: 1: the smallest line height, 2: the largest. */
 				sprintf( __( 'A multiple of the font size, from %1$d to %2$d.', 'website-notice' ), Settings::LINE_HEIGHT_MIN, Settings::LINE_HEIGHT_MAX ),
+			),
+			'padding_vertical'   => array(
+				0,
+				Settings::PADDING_MAX,
+				'1',
+				_x( 'px', 'pixels', 'website-notice' ),
+				/* translators: %d: the largest padding, in pixels. */
+				sprintf( __( 'From 0 to %d pixels. Leave it empty for half the font size.', 'website-notice' ), Settings::PADDING_MAX ),
+			),
+			'padding_horizontal' => array(
+				0,
+				Settings::PADDING_MAX,
+				'1',
+				_x( 'px', 'pixels', 'website-notice' ),
+				/* translators: %d: the largest padding, in pixels. */
+				sprintf( __( 'From 0 to %d pixels. Leave it empty for the font size.', 'website-notice' ), Settings::PADDING_MAX ),
 			),
 		);
 	}

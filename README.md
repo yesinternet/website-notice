@@ -36,7 +36,7 @@ The bar is printed once per page: if the block is in the header and placement is
 
 ## Appearance
 
-Settings → Background colour, Text colour, Alignment, Font size (in pixels; empty follows the theme), Line height (default 1). They are CSS custom properties with no specificity, so a theme can override any of them:
+Settings → Background colour, Text colour, Alignment, Font size (in pixels; empty follows the theme), Line height (default 1), Padding top and bottom and Padding left and right (in pixels; empty is 0.5em and 1em, which follow the font size). They are CSS custom properties with no specificity, so a theme can override any of them:
 
 ```css
 .wp-block-website-notice-bar {
@@ -44,6 +44,8 @@ Settings → Background colour, Text colour, Alignment, Font size (in pixels; em
 	--website-notice-color: #fff;
 	--website-notice-font-size: 15px;
 	--website-notice-line-height: 1.3;
+	--website-notice-padding-block: 6px;
+	--website-notice-padding-inline: 24px;
 	--website-notice-align: start;
 }
 ```

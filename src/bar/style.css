@@ -8,6 +8,8 @@
 	--website-notice-color: #fff;
 	--website-notice-font-size: 1em;
 	--website-notice-line-height: 1;
+	--website-notice-padding-block: 0.5em;
+	--website-notice-padding-inline: 1em;
 	--website-notice-align: center;
 }
 
@@ -18,7 +20,7 @@
 	box-sizing: border-box;
 	width: 100%;
 	margin: 0;
-	padding: 0.25em 1em;
+	padding: var(--website-notice-padding-block) var(--website-notice-padding-inline);
 	background-color: var(--website-notice-bg);
 	color: var(--website-notice-color);
 	font-family: inherit;

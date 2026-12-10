@@ -113,6 +113,8 @@ in this list)". The title is a name for the admin list; the message is `post_con
 | `align` | `center` | `center`, `start` |
 | `font_size` | 0 | 0 (the theme's size, `1em`; empty in the form) or whole pixels 10–40 |
 | `line_height` | 1.0 | number 1–3, rounded to 2 decimals |
+| `padding_vertical` | `""` | `""` (the stylesheet's 0.5em) or whole pixels 0–60 |
+| `padding_horizontal` | `""` | `""` (the stylesheet's 1em) or whole pixels 0–60 |
 | `animate` | false | boolean: slide in on the homepage, slide up when closed |
 | `dismissible` | false | boolean |
 | `delete_on_uninstall` | false | boolean |
@@ -197,9 +199,10 @@ in the inserter.
 - `.wp-block-website-notice-bar` uses `background: var(--website-notice-bg)`, `color:
   var(--website-notice-color)`, `font-size: var(--website-notice-font-size)`, `font-family:
   inherit`, `line-height: var(--website-notice-line-height)`, `text-align:
-  var(--website-notice-align)`, padding in `em`. The message text has no padding of its own.
+  var(--website-notice-align)`, `padding: var(--website-notice-padding-block)
+  var(--website-notice-padding-inline)` (0.5em and 1em unless set in pixels). The message text has no padding of its own.
 - The settings are printed with `wp_add_inline_style` as
-  `:where(.wp-block-website-notice-bar){--website-notice-bg:…;--website-notice-color:…;--website-notice-font-size:…;--website-notice-line-height:…;--website-notice-align:…}`.
+  `:where(.wp-block-website-notice-bar){--website-notice-bg:…;--website-notice-color:…;--website-notice-font-size:…;--website-notice-line-height:…;--website-notice-padding-block:…;--website-notice-padding-inline:…;--website-notice-align:…}`.
   Zero specificity: any theme rule overrides them. The base stylesheet carries the same defaults.
 - Links: `color: inherit`, always underlined, padding so they are at least 24 px tall.
 - Slides: one grid cell (`grid-area: 1 / 1`) so the tallest sets the height; hidden slides
@@ -257,7 +260,8 @@ hidden but keep their space, so nothing moves when scripts arrive.
   one option and `Settings::sanitize`. Fields: Seconds per message, Placement (radio, each with a
   short how-to: block themes add the "Website Notice" block in the header template part; classic
   themes use `[website_notice]` or `<?php website_notice(); ?>`), Background and Text colour
-  (`wp-color-picker`), Alignment, Font size (px), Line height, "Slide in from the top on the
+  (`wp-color-picker`), Alignment, Font size (px), Line height, Padding top and bottom (px), Padding left and right
+  (px), "Slide in from the top on the
   homepage", "Let visitors close the bar", "Delete all messages
   when the plugin is deleted". A warning notice when text/background contrast is below 4.5:1.
   Plugin row link "Settings".

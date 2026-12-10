@@ -82,6 +82,8 @@ final class Settings_Page_Test extends WP_UnitTestCase {
 		// Empty: the theme's size.
 		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-font-size" name="website_notice_settings\[font_size\]" value="" min="10" max="40" step="1"[^>]*> px#', $html );
 		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-line-height" name="website_notice_settings\[line_height\]" value="1" min="1" max="3" step="0.1"#', $html );
+		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-padding-vertical" name="website_notice_settings\[padding_vertical\]" value="" min="0" max="60" step="1"[^>]*> px#', $html );
+		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-padding-horizontal" name="website_notice_settings\[padding_horizontal\]" value="" min="0" max="60" step="1"[^>]*> px#', $html );
 		$this->assertStringContainsString( '<input type="hidden" name="website_notice_settings[animate]" value="0">', $html );
 		$this->assertStringContainsString( 'Slide in from the top on the homepage', $html );
 		$this->assertStringContainsString( '[website_notice]', $html );
@@ -99,8 +101,9 @@ final class Settings_Page_Test extends WP_UnitTestCase {
 		update_option(
 			Settings::OPTION,
 			array(
-				'font_size'   => 14,
-				'line_height' => 1.5,
+				'font_size'        => 14,
+				'line_height'      => 1.5,
+				'padding_vertical' => 0,
 			)
 		);
 		SettingsPage::fields();
@@ -108,6 +111,9 @@ final class Settings_Page_Test extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'name="website_notice_settings[font_size]" value="14"', $html );
 		$this->assertStringContainsString( 'name="website_notice_settings[line_height]" value="1.5"', $html );
+		// 0 is a value, not empty.
+		$this->assertStringContainsString( 'name="website_notice_settings[padding_vertical]" value="0"', $html );
+		$this->assertStringContainsString( 'name="website_notice_settings[padding_horizontal]" value=""', $html );
 	}
 
 	/**

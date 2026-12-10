@@ -107,65 +107,65 @@ msgid "Until %s"
 msgstr "Έως %s"
 
 #: includes/Admin/SettingsPage.php:48
-#: includes/Admin/SettingsPage.php:108
+#: includes/Admin/SettingsPage.php:110
 msgid "Website Notice settings"
 msgstr "Ρυθμίσεις Website Notice"
 
 #: includes/Admin/SettingsPage.php:49
-#: includes/Admin/SettingsPage.php:203
+#: includes/Admin/SettingsPage.php:205
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: includes/Admin/SettingsPage.php:110
-#: includes/Settings.php:244
+#: includes/Admin/SettingsPage.php:112
+#: includes/Settings.php:270
 msgid "The text and background colours have a contrast ratio below 4.5:1, so some visitors may not be able to read the bar."
 msgstr "Τα χρώματα κειμένου και φόντου έχουν λόγο αντίθεσης κάτω από 4,5:1, οπότε κάποιοι επισκέπτες μπορεί να μη διαβάζουν τη μπάρα."
 
 #. translators: 1: the fewest seconds, 2: the most.
-#: includes/Admin/SettingsPage.php:220
+#: includes/Admin/SettingsPage.php:222
 #, php-format
 msgid "How long each message shows when there are several, from %1$d to %2$d seconds."
 msgstr "Πόση ώρα εμφανίζεται κάθε μήνυμα όταν είναι περισσότερα από ένα, από %1$d έως %2$d δευτερόλεπτα."
 
-#: includes/Admin/SettingsPage.php:251
+#: includes/Admin/SettingsPage.php:269
 msgid "At the top of every page"
 msgstr "Στην κορυφή κάθε σελίδας"
 
-#: includes/Admin/SettingsPage.php:252
+#: includes/Admin/SettingsPage.php:270
 msgid "Works with any theme that calls wp_body_open(), as almost all do. If the bar is also placed as a block, it shows only once."
 msgstr "Λειτουργεί με κάθε θέμα που καλεί τη wp_body_open(), όπως σχεδόν όλα. Αν η μπάρα έχει τοποθετηθεί και ως μπλοκ, εμφανίζεται μόνο μία φορά."
 
-#: includes/Admin/SettingsPage.php:255
+#: includes/Admin/SettingsPage.php:273
 msgid "Only where I place it"
 msgstr "Μόνο όπου την τοποθετώ"
 
 #. translators: 1: the shortcode, 2: the template tag.
-#: includes/Admin/SettingsPage.php:257
+#: includes/Admin/SettingsPage.php:275
 #, php-format
 msgid "Block themes: add the Website Notice block to the header in Appearance → Editor. Classic themes: add %1$s to a page, or %2$s to a template."
 msgstr "Θέματα μπλοκ: προσθέστε το μπλοκ Website Notice στην κεφαλίδα, από Εμφάνιση → Επεξεργαστής. Κλασικά θέματα: προσθέστε το %1$s σε μια σελίδα ή το %2$s σε ένα πρότυπο."
 
-#: includes/Admin/SettingsPage.php:261
+#: includes/Admin/SettingsPage.php:279
 msgid "Centre"
 msgstr "Κέντρο"
 
-#: includes/Admin/SettingsPage.php:262
+#: includes/Admin/SettingsPage.php:280
 msgid "Start"
 msgstr "Αρχή"
 
-#: includes/Admin/SettingsPage.php:279
+#: includes/Admin/SettingsPage.php:297
 msgid "Let visitors close the bar"
 msgstr "Οι επισκέπτες μπορούν να κλείνουν τη μπάρα"
 
-#: includes/Admin/SettingsPage.php:280
+#: includes/Admin/SettingsPage.php:298
 msgid "Remembered in their browser until the messages change."
 msgstr "Το θυμάται ο φυλλομετρητής τους μέχρι να αλλάξουν τα μηνύματα."
 
-#: includes/Admin/SettingsPage.php:283
+#: includes/Admin/SettingsPage.php:301
 msgid "Delete all messages when the plugin is deleted"
 msgstr "Διαγραφή όλων των μηνυμάτων όταν διαγράφεται το πρόσθετο"
 
-#: includes/Admin/SettingsPage.php:284
+#: includes/Admin/SettingsPage.php:302
 msgid "The settings are always deleted."
 msgstr "Οι ρυθμίσεις διαγράφονται πάντα."
 
@@ -286,40 +286,40 @@ msgid "Sorry, you are not allowed to read messages."
 msgstr "Δεν επιτρέπεται να διαβάσετε τα μηνύματα."
 
 #. translators: %s: a setting's label, e.g. "Seconds per message".
-#: includes/Settings.php:237
+#: includes/Settings.php:263
 #, php-format
 msgid "%s: that value isn’t allowed, so the previous one was kept."
 msgstr "%s: αυτή η τιμή δεν επιτρέπεται, οπότε κρατήθηκε η προηγούμενη."
 
-#: includes/Settings.php:256
+#: includes/Settings.php:282
 msgid "Seconds per message"
 msgstr "Δευτερόλεπτα ανά μήνυμα"
 
-#: includes/Settings.php:257
+#: includes/Settings.php:283
 msgid "Placement"
 msgstr "Θέση"
 
-#: includes/Settings.php:258
+#: includes/Settings.php:284
 msgid "Background colour"
 msgstr "Χρώμα φόντου"
 
-#: includes/Settings.php:259
+#: includes/Settings.php:285
 msgid "Text colour"
 msgstr "Χρώμα κειμένου"
 
-#: includes/Settings.php:260
+#: includes/Settings.php:286
 msgid "Alignment"
 msgstr "Στοίχιση"
 
-#: includes/Settings.php:261
+#: includes/Settings.php:287
 msgid "Font size"
 msgstr "Μέγεθος γραμμάτων"
 
-#: includes/Settings.php:264
+#: includes/Settings.php:292
 msgid "Close button"
 msgstr "Κουμπί κλεισίματος"
 
-#: includes/Settings.php:265
+#: includes/Settings.php:293
 msgid "Uninstall"
 msgstr "Απεγκατάσταση"
 
@@ -378,39 +378,61 @@ msgid "The release details can’t be loaded from GitHub right now. Please try a
 msgstr "Τα στοιχεία της έκδοσης δεν μπορούν να φορτωθούν από το GitHub αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα."
 
 #. translators: Pixels, the unit after the font size field.
-#: includes/Admin/SettingsPage.php:227
+#: includes/Admin/SettingsPage.php:229
+#: includes/Admin/SettingsPage.php:245
+#: includes/Admin/SettingsPage.php:253
 msgctxt "pixels"
 msgid "px"
 msgstr "px"
 
 #. translators: 1: the smallest size, 2: the largest, in pixels.
-#: includes/Admin/SettingsPage.php:229
+#: includes/Admin/SettingsPage.php:231
 #, php-format
 msgid "From %1$d to %2$d pixels. Leave it empty to use the theme’s text size."
 msgstr "Από %1$d έως %2$d pixel. Αφήστε το κενό για να χρησιμοποιείται το μέγεθος κειμένου του θέματος."
 
 #. translators: 1: the smallest line height, 2: the largest.
-#: includes/Admin/SettingsPage.php:237
+#: includes/Admin/SettingsPage.php:239
 #, php-format
 msgid "A multiple of the font size, from %1$d to %2$d."
 msgstr "Πολλαπλάσιο του μεγέθους των γραμμάτων, από %1$d έως %2$d."
 
-#: includes/Admin/SettingsPage.php:275
+#: includes/Admin/SettingsPage.php:293
 msgid "Slide in from the top on the homepage"
 msgstr "Εμφάνιση με ολίσθηση από πάνω στην αρχική σελίδα"
 
-#: includes/Admin/SettingsPage.php:276
+#: includes/Admin/SettingsPage.php:294
 msgid "The bar slides down each time the homepage opens, and slides up when a visitor closes it. Visitors who ask their device for less motion see it without the animation."
 msgstr "Η μπάρα κατεβαίνει κάθε φορά που ανοίγει η αρχική σελίδα και ανεβαίνει όταν ένας επισκέπτης την κλείνει. Οι επισκέπτες που έχουν ζητήσει λιγότερη κίνηση από τη συσκευή τους τη βλέπουν χωρίς το εφέ."
 
-#: includes/Settings.php:262
+#: includes/Settings.php:288
 msgid "Line height"
 msgstr "Ύψος γραμμής"
 
-#: includes/Settings.php:263
+#: includes/Settings.php:291
 msgid "Animation"
 msgstr "Κίνηση"
 
 #: includes/Admin/Editor.php:81
 msgid "The message, as shown in the bar, on one line. Only bold, italic, underline, strikethrough, links and text colour are shown; images, headings and lists are left out."
 msgstr "Το μήνυμα, όπως εμφανίζεται στη μπάρα, σε μία γραμμή. Εμφανίζονται μόνο έντονα, πλάγια, υπογραμμισμένα, διαγραμμένα, σύνδεσμοι και χρώμα κειμένου· εικόνες, επικεφαλίδες και λίστες παραλείπονται."
+
+#. translators: %d: the largest padding, in pixels.
+#: includes/Admin/SettingsPage.php:247
+#, php-format
+msgid "From 0 to %d pixels. Leave it empty for half the font size."
+msgstr "Από 0 έως %d pixel. Αφήστε το κενό για το μισό του μεγέθους των γραμμάτων."
+
+#. translators: %d: the largest padding, in pixels.
+#: includes/Admin/SettingsPage.php:255
+#, php-format
+msgid "From 0 to %d pixels. Leave it empty for the font size."
+msgstr "Από 0 έως %d pixel. Αφήστε το κενό για το μέγεθος των γραμμάτων."
+
+#: includes/Settings.php:289
+msgid "Padding top and bottom"
+msgstr "Εσωτερικό περιθώριο πάνω και κάτω"
+
+#: includes/Settings.php:290
+msgid "Padding left and right"
+msgstr "Εσωτερικό περιθώριο αριστερά και δεξιά"
