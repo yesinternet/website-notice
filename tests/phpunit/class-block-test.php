@@ -172,6 +172,44 @@ final class Block_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * With the animation on, the bar is marked for it everywhere (it slides up when closed),
+	 * and slides in on the homepage only.
+	 */
+	public function test_slide_in_only_on_the_homepage(): void {
+		$this->message( 'Hello' );
+		$page = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		update_option( Settings::OPTION, array( 'animate' => true ) );
+
+		$this->go_to( home_url( '/' ) );
+		$tags = new WP_HTML_Tag_Processor( $this->bar() );
+		$tags->next_tag();
+		$this->assertTrue( $tags->has_class( 'is-animated' ) );
+		$this->assertTrue( $tags->has_class( 'is-entering' ) );
+
+		Block::reset();
+		$this->go_to( get_permalink( $page ) );
+		$tags = new WP_HTML_Tag_Processor( $this->bar() );
+		$tags->next_tag();
+		$this->assertTrue( $tags->has_class( 'is-animated' ) );
+		$this->assertFalse( $tags->has_class( 'is-entering' ) );
+	}
+
+	/**
+	 * With the animation off (the default), the homepage's bar is still.
+	 */
+	public function test_no_animation_by_default(): void {
+		$this->message( 'First', 1 );
+		$this->message( 'Second', 2 );
+
+		$this->go_to( home_url( '/' ) );
+		$tags = new WP_HTML_Tag_Processor( $this->bar() );
+		$tags->next_tag();
+		$this->assertTrue( $tags->has_class( 'is-slider' ) );
+		$this->assertFalse( $tags->has_class( 'is-animated' ) );
+		$this->assertFalse( $tags->has_class( 'is-entering' ) );
+	}
+
+	/**
 	 * The style, with the settings' custom properties added once: enqueue_style().
 	 */
 	public function test_enqueue_style_adds_the_custom_properties(): void {

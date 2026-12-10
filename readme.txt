@@ -4,7 +4,7 @@ Tags: announcement, notice bar, top bar, promo bar, banner
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,8 @@ Write short messages (bold, italic, links and text colour), switch them on, and 
 * Works with any theme: automatic at the top of every page, or only where you place the Website Notice block, the `[website_notice]` shortcode or the `website_notice()` template tag.
 * Accessible (WCAG 2.2 AA): pause, previous and next buttons, stops on hover and focus, no movement with reduced motion, screen-reader labels, 24 px targets.
 * No layout shift: the bar has its final size before any script runs.
-* Colours, alignment and font size in Settings, as CSS custom properties a theme can override.
+* Colours, alignment, font size in pixels and line height in Settings, as CSS custom properties a theme can override.
+* Optional slide-in from the top on the homepage, without moving the page.
 * Optional close button, remembered until the messages change.
 * `--website-notice-height` on `<html>` for sticky headers.
 * Updates from GitHub releases, from the Plugins screen.
@@ -43,6 +44,13 @@ Editors and Administrators: a message shows on every page, so messages use the p
 Use `var(--website-notice-height, 0px)`. See README.md on GitHub.
 
 == Changelog ==
+
+= 0.2.0 =
+* Font size in pixels (empty follows the theme). A Small or Large size saved by 0.1.0 is dropped.
+* Line height setting, default 1 (it was 1.4). No padding around the message text.
+* Optional slide-in from the top on the homepage.
+* The message editor offers only the formatting the bar shows; no media button.
+* Fix: struck-through text now shows in the bar.
 
 = 0.1.0 =
 * First release.

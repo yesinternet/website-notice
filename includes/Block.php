@@ -121,7 +121,11 @@ final class Block {
 		wp_enqueue_script( self::SCRIPT );
 
 		$wrapper = array( 'class' => 'has-text-align-' . Settings::get( 'align' ) );
-		$close   = '';
+		if ( Settings::get( 'animate' ) ) {
+			// Slides up when closed on every page; slides in on the homepage only.
+			$wrapper['class'] .= is_front_page() ? ' is-animated is-entering' : ' is-animated';
+		}
+		$close = '';
 		if ( Settings::get( 'dismissible' ) ) {
 			$wrapper['data-website-notice-key'] = Messages::key( $messages );
 			$close                              = self::close();

@@ -19,7 +19,7 @@ final class Plugin_Test extends WP_UnitTestCase {
 	 * The constants every class uses.
 	 */
 	public function test_constants(): void {
-		$this->assertSame( '0.1.0', WEBSITE_NOTICE_VERSION );
+		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+$/', WEBSITE_NOTICE_VERSION );
 		$this->assertFileExists( WEBSITE_NOTICE_FILE );
 		$this->assertStringEndsWith( '/', WEBSITE_NOTICE_DIR );
 	}
@@ -32,7 +32,7 @@ final class Plugin_Test extends WP_UnitTestCase {
 		$data = get_plugin_data( WEBSITE_NOTICE_FILE, false, false );
 
 		$this->assertSame( 'Website Notice', $data['Name'] );
-		$this->assertSame( '0.1.0', $data['Version'] );
+		$this->assertSame( WEBSITE_NOTICE_VERSION, $data['Version'] );
 		$this->assertSame( '6.8', $data['RequiresWP'] );
 		$this->assertSame( '8.1', $data['RequiresPHP'] );
 		$this->assertSame( 'website-notice', $data['TextDomain'] );

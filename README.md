@@ -13,7 +13,7 @@ New releases then appear on Dashboard → Updates and the Plugins screen like an
 
 ## Messages
 
-Website Notice → Add New Message. Editors and Administrators manage messages (they use the page permissions); Authors and Contributors don't see the menu. The title is only a name for the list; the message is the text in the editor. Only **bold**, *italic*, links and text colour reach the bar, on one line.
+Website Notice → Add New Message. Editors and Administrators manage messages (they use the page permissions); Authors and Contributors don't see the menu. The title is only a name for the list; the message is the text in the editor. Only **bold**, *italic*, underline, strikethrough, links and text colour reach the bar, on one line, so those are the only buttons the editor offers (no media).
 
 A message shows when it is **published**, **Active**, has some text, and today is between its optional **From** and **Until** dates (both included, in the site's time zone). The list's "Shown today" column says which ones show. Order: the Order field (Page Attributes), then newest first; at most 20.
 
@@ -36,18 +36,21 @@ The bar is printed once per page: if the block is in the header and placement is
 
 ## Appearance
 
-Settings → Background colour, Text colour, Alignment, Font size. They are CSS custom properties with no specificity, so a theme can override any of them:
+Settings → Background colour, Text colour, Alignment, Font size (in pixels; empty follows the theme), Line height (default 1). They are CSS custom properties with no specificity, so a theme can override any of them:
 
 ```css
 .wp-block-website-notice-bar {
 	--website-notice-bg: #0b3d91;
 	--website-notice-color: #fff;
-	--website-notice-font-size: 0.9375em;
+	--website-notice-font-size: 15px;
+	--website-notice-line-height: 1.3;
 	--website-notice-align: start;
 }
 ```
 
 The bar inherits the theme's font. Links take the text's colour and are always underlined.
+
+Settings → Animation → "Slide in from the top on the homepage": each time the homepage opens, the bar slides down into its space (the page below never moves), and when a visitor closes it, it slides back up on any page. Visitors who ask their device for less motion see no animation. The bar has `is-animated` while the setting is on and `is-entering` on the homepage.
 
 ## Sticky headers
 

@@ -17,6 +17,11 @@ use WP_UnitTestCase;
 final class Updater_Test extends WP_UnitTestCase {
 
 	/**
+	 * The installed version in these tests, whatever the plugin's own is: releases are newer.
+	 */
+	private const INSTALLED = '0.1.0';
+
+	/**
 	 * How many times "GitHub" was asked.
 	 *
 	 * @var int
@@ -261,7 +266,7 @@ final class Updater_Test extends WP_UnitTestCase {
 	 */
 	private function assert_up_to_date( mixed $update ): void {
 		$this->assertIsArray( $update );
-		$this->assertSame( WEBSITE_NOTICE_VERSION, $update['version'] );
+		$this->assertSame( self::INSTALLED, $update['version'] );
 		$this->assertSame( '', $update['package'] );
 	}
 
@@ -327,7 +332,7 @@ final class Updater_Test extends WP_UnitTestCase {
 		return Updater::check(
 			false,
 			array(
-				'Version'     => WEBSITE_NOTICE_VERSION,
+				'Version'     => self::INSTALLED,
 				'RequiresWP'  => '6.8',
 				'RequiresPHP' => '8.1',
 			),

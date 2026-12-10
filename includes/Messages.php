@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A message shows when it is published, switched on ("Active"), has some text, and today is
  * between its optional dates, both included, in the site's time zone. A message is its
- * content, cleaned to one line of bold, italic, links and coloured text.
+ * content, cleaned to one line of bold, italic, struck-through, links and coloured text.
  */
 final class Messages {
 
@@ -37,6 +37,9 @@ final class Messages {
 		'em'     => array(),
 		'b'      => array(),
 		'i'      => array(),
+		// Struck through: the classic editor's Strikethrough writes <del>.
+		'del'    => array(),
+		's'      => array(),
 		'span'   => array( 'style' => true ),
 	);
 
@@ -96,8 +99,8 @@ final class Messages {
 	}
 
 	/**
-	 * A message as one line of HTML: bold, italic, links on safe addresses (WordPress's allowed
-	 * protocols) and spans with a colour or underline; every other tag dropped, a script or style
+	 * A message as one line of HTML: bold, italic, struck-through text, links on safe addresses
+	 * (WordPress's allowed protocols) and spans with a colour or underline; every other tag dropped, a script or style
 	 * with its code; paragraphs and line breaks as spaces.
 	 *
 	 * @param WP_Post $post The message.

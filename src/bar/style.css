@@ -7,6 +7,7 @@
 	--website-notice-bg: #1e1e1e;
 	--website-notice-color: #fff;
 	--website-notice-font-size: 1em;
+	--website-notice-line-height: 1;
 	--website-notice-align: center;
 }
 
@@ -22,7 +23,7 @@
 	color: var(--website-notice-color);
 	font-family: inherit;
 	font-size: var(--website-notice-font-size);
-	line-height: 1.4;
+	line-height: var(--website-notice-line-height);
 	text-align: var(--website-notice-align);
 }
 
@@ -37,7 +38,6 @@
 /* Aligned to the top, so the line is exactly as tall as the text. */
 .website-notice__text {
 	display: inline-block;
-	padding-block: 0.25em;
 	vertical-align: top;
 }
 
@@ -189,6 +189,39 @@
 
 	.wp-block-website-notice-bar.is-slider.has-text-align-start .website-notice__controls {
 		grid-column: 2;
+	}
+}
+
+/*
+ * The optional slide. The bar's space is there from the first paint, so the
+ * page never moves: the bar slides down into it from above, clipped to it, so
+ * it never covers what is above it (a placed bar, below a header). Closing
+ * slides it back up; then the space closes.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	.wp-block-website-notice-bar.is-entering {
+		animation: website-notice-in 0.4s ease-out backwards;
+	}
+
+	.wp-block-website-notice-bar.is-leaving {
+		animation: website-notice-out 0.3s ease-in forwards;
+	}
+}
+
+@keyframes website-notice-in {
+
+	from {
+		transform: translateY(-100%);
+		clip-path: inset(100% 0 0 0);
+	}
+}
+
+@keyframes website-notice-out {
+
+	to {
+		transform: translateY(-100%);
+		clip-path: inset(100% 0 0 0);
 	}
 }
 

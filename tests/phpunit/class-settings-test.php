@@ -44,7 +44,9 @@ final class Settings_Test extends WP_UnitTestCase {
 				'background'          => '#1e1e1e',
 				'color'               => '#ffffff',
 				'align'               => 'center',
-				'size'                => 'normal',
+				'font_size'           => 0,
+				'line_height'         => 1.0,
+				'animate'             => false,
 				'dismissible'         => false,
 				'delete_on_uninstall' => false,
 			),
@@ -72,8 +74,26 @@ final class Settings_Test extends WP_UnitTestCase {
 		$this->assertNull( Settings::validate( 'color', '' ) );
 		$this->assertSame( 'start', Settings::validate( 'align', 'start' ) );
 		$this->assertNull( Settings::validate( 'align', 'right' ) );
-		$this->assertSame( 'large', Settings::validate( 'size', 'large' ) );
-		$this->assertNull( Settings::validate( 'size', 'huge' ) );
+		$this->assertSame( 14, Settings::validate( 'font_size', '14' ) );
+		$this->assertSame( 40, Settings::validate( 'font_size', 40 ) );
+		$this->assertSame( 0, Settings::validate( 'font_size', '' ) );
+		$this->assertSame( 0, Settings::validate( 'font_size', '0' ) );
+		$this->assertNull( Settings::validate( 'font_size', '9' ) );
+		$this->assertNull( Settings::validate( 'font_size', '41' ) );
+		$this->assertNull( Settings::validate( 'font_size', '14.5' ) );
+		$this->assertNull( Settings::validate( 'font_size', 'large' ) );
+		$this->assertSame( 1.0, Settings::validate( 'line_height', '1' ) );
+		$this->assertSame( 1.5, Settings::validate( 'line_height', '1.5' ) );
+		$this->assertSame( 3.0, Settings::validate( 'line_height', 3 ) );
+		$this->assertSame( 1.25, Settings::validate( 'line_height', 1.25 ) );
+		$this->assertSame( 1.0, Settings::validate( 'line_height', '' ) );
+		$this->assertNull( Settings::validate( 'line_height', '0.9' ) );
+		$this->assertNull( Settings::validate( 'line_height', '3.1' ) );
+		$this->assertNull( Settings::validate( 'line_height', '1,5' ) );
+		$this->assertNull( Settings::validate( 'line_height', 'normal' ) );
+		$this->assertTrue( Settings::validate( 'animate', '1' ) );
+		$this->assertNull( Settings::validate( 'animate', 'maybe' ) );
+		$this->assertNull( Settings::validate( 'size', 'large' ) );
 		$this->assertTrue( Settings::validate( 'dismissible', '1' ) );
 		$this->assertFalse( Settings::validate( 'dismissible', '0' ) );
 		$this->assertTrue( Settings::validate( 'delete_on_uninstall', true ) );
@@ -146,18 +166,31 @@ final class Settings_Test extends WP_UnitTestCase {
 	 */
 	public function test_css(): void {
 		$this->assertSame(
-			':where(.wp-block-website-notice-bar){--website-notice-bg:#1e1e1e;--website-notice-color:#ffffff;--website-notice-font-size:1em;--website-notice-align:center}',
+			':where(.wp-block-website-notice-bar){--website-notice-bg:#1e1e1e;--website-notice-color:#ffffff;--website-notice-font-size:1em;--website-notice-line-height:1;--website-notice-align:center}',
 			Settings::css()
 		);
 		update_option(
 			Settings::OPTION,
 			array(
-				'size'  => 'large',
-				'align' => 'start',
+				'font_size'   => 14,
+				'line_height' => 1.5,
+				'align'       => 'start',
 			)
 		);
-		$this->assertStringContainsString( '--website-notice-font-size:1.125em', Settings::css() );
+		$this->assertStringContainsString( '--website-notice-font-size:14px', Settings::css() );
+		$this->assertStringContainsString( '--website-notice-line-height:1.5', Settings::css() );
 		$this->assertStringContainsString( '--website-notice-align:start', Settings::css() );
+	}
+
+	/**
+	 * Version 0.1.0 saved a named size; it's dropped, so the bar follows the theme's size.
+	 */
+	public function test_the_old_named_size_reads_as_the_themes_size(): void {
+		update_option( Settings::OPTION, array( 'size' => 'large' ) );
+
+		$this->assertSame( 0, Settings::get( 'font_size' ) );
+		$this->assertArrayNotHasKey( 'size', Settings::sanitize( array( 'seconds' => 5 ) ) );
+		$this->assertStringContainsString( '--website-notice-font-size:1em', Settings::css() );
 	}
 
 	/**

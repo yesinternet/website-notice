@@ -10,7 +10,7 @@ namespace WebsiteNotice;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Seconds per message, placement, appearance, the close button and uninstall, in the option
+ * Seconds per message, placement, appearance, the animation, the close button and uninstall, in the option
  * `website_notice_settings`. Saved values are validated again when read, so a bad value in the
  * database reads as its default.
  */
@@ -22,13 +22,16 @@ final class Settings {
 	public const SECONDS_MAX = 60;
 
 	/**
-	 * Font sizes, relative to the theme's.
+	 * Font size in pixels; 0 means the theme's own size.
 	 */
-	public const SIZES = array(
-		'small'  => '0.875em',
-		'normal' => '1em',
-		'large'  => '1.125em',
-	);
+	public const FONT_SIZE_MIN = 10;
+	public const FONT_SIZE_MAX = 40;
+
+	/**
+	 * Line height, a multiple of the font size.
+	 */
+	public const LINE_HEIGHT_MIN = 1;
+	public const LINE_HEIGHT_MAX = 3;
 
 	/**
 	 * Runs on `plugins_loaded`.
@@ -75,10 +78,17 @@ final class Settings {
 								'type' => 'string',
 								'enum' => array( 'center', 'start' ),
 							),
-							'size'                => array(
-								'type' => 'string',
-								'enum' => array_keys( self::SIZES ),
+							'font_size'           => array(
+								'type'    => 'integer',
+								'minimum' => 0,
+								'maximum' => self::FONT_SIZE_MAX,
 							),
+							'line_height'         => array(
+								'type'    => 'number',
+								'minimum' => self::LINE_HEIGHT_MIN,
+								'maximum' => self::LINE_HEIGHT_MAX,
+							),
+							'animate'             => array( 'type' => 'boolean' ),
 							'dismissible'         => array( 'type' => 'boolean' ),
 							'delete_on_uninstall' => array( 'type' => 'boolean' ),
 						),
@@ -100,7 +110,9 @@ final class Settings {
 			'background'          => '#1e1e1e',
 			'color'               => '#ffffff',
 			'align'               => 'center',
-			'size'                => 'normal',
+			'font_size'           => 0,
+			'line_height'         => 1.0,
+			'animate'             => false,
 			'dismissible'         => false,
 			'delete_on_uninstall' => false,
 		);
@@ -164,8 +176,31 @@ final class Settings {
 				return $color ? strtolower( $color ) : null;
 			case 'align':
 				return in_array( $value, array( 'center', 'start' ), true ) ? $value : null;
-			case 'size':
-				return is_string( $value ) && isset( self::SIZES[ $value ] ) ? $value : null;
+			case 'font_size':
+				if ( '' === $value || 0 === $value || '0' === $value ) {
+					return 0;
+				}
+				$size = filter_var(
+					$value,
+					FILTER_VALIDATE_INT,
+					array(
+						'options' => array(
+							'min_range' => self::FONT_SIZE_MIN,
+							'max_range' => self::FONT_SIZE_MAX,
+						),
+					)
+				);
+				return false === $size ? null : $size;
+			case 'line_height':
+				if ( is_string( $value ) && '' === trim( $value ) ) {
+					return self::defaults()['line_height'];
+				}
+				$height = is_int( $value ) || is_float( $value ) || is_string( $value ) ? filter_var( $value, FILTER_VALIDATE_FLOAT ) : false;
+				if ( false === $height || $height < self::LINE_HEIGHT_MIN || $height > self::LINE_HEIGHT_MAX ) {
+					return null;
+				}
+				return round( $height, 2 );
+			case 'animate':
 			case 'dismissible':
 			case 'delete_on_uninstall':
 				if ( is_bool( $value ) ) {
@@ -223,7 +258,9 @@ final class Settings {
 			'background'          => __( 'Background colour', 'website-notice' ),
 			'color'               => __( 'Text colour', 'website-notice' ),
 			'align'               => __( 'Alignment', 'website-notice' ),
-			'size'                => __( 'Font size', 'website-notice' ),
+			'font_size'           => __( 'Font size', 'website-notice' ),
+			'line_height'         => __( 'Line height', 'website-notice' ),
+			'animate'             => __( 'Animation', 'website-notice' ),
 			'dismissible'         => __( 'Close button', 'website-notice' ),
 			'delete_on_uninstall' => __( 'Uninstall', 'website-notice' ),
 		);
@@ -248,10 +285,11 @@ final class Settings {
 	public static function css(): string {
 		$settings = self::all();
 		return sprintf(
-			':where(.wp-block-website-notice-bar){--website-notice-bg:%1$s;--website-notice-color:%2$s;--website-notice-font-size:%3$s;--website-notice-align:%4$s}',
+			':where(.wp-block-website-notice-bar){--website-notice-bg:%1$s;--website-notice-color:%2$s;--website-notice-font-size:%3$s;--website-notice-line-height:%4$s;--website-notice-align:%5$s}',
 			$settings['background'],
 			$settings['color'],
-			self::SIZES[ $settings['size'] ],
+			$settings['font_size'] ? $settings['font_size'] . 'px' : '1em',
+			(string) $settings['line_height'],
 			$settings['align']
 		);
 	}

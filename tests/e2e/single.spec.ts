@@ -1,6 +1,6 @@
 /**
  * No message: no bar. One message: plain text, its link underlined and tall enough to tap, the
- * height variable right, readable focus, no axe violations.
+ * height variable right, readable focus, no axe violations. Struck-through text stays crossed out.
  */
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import {
@@ -103,5 +103,23 @@ test.describe( 'one message', () => {
 	test( 'axe', async ( { page } ) => {
 		await page.goto( '/' );
 		await expectNoAxeViolations( page );
+	} );
+} );
+
+test.describe( 'struck-through text', () => {
+	test.beforeAll( async ( { requestUtils }, testInfo ) => {
+		await resetSite( requestUtils, themeOf( testInfo ) );
+		// As the classic editor's Strikethrough writes it.
+		await createMessage( requestUtils, 'Was <del>€50</del>, now €30' );
+	} );
+
+	test( 'shows crossed out', async ( { page } ) => {
+		await page.goto( '/' );
+		const struck = page.locator( `${ BAR } del` );
+		await expect( struck ).toHaveText( '€50' );
+		await expect( struck ).toHaveCSS(
+			'text-decoration-line',
+			'line-through'
+		);
 	} );
 } );

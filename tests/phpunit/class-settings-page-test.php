@@ -79,12 +79,35 @@ final class Settings_Page_Test extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-seconds" name="website_notice_settings\[seconds\]" value="4" min="3" max="60"#', $html );
 		$this->assertMatchesRegularExpression( '#name="website_notice_settings\[placement\]" value="auto"[^>]*checked#', $html );
 		$this->assertStringContainsString( 'name="website_notice_settings[background]" value="#1e1e1e"', $html );
+		// Empty: the theme's size.
+		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-font-size" name="website_notice_settings\[font_size\]" value="" min="10" max="40" step="1"[^>]*> px#', $html );
+		$this->assertMatchesRegularExpression( '#<input type="number" id="website-notice-line-height" name="website_notice_settings\[line_height\]" value="1" min="1" max="3" step="0.1"#', $html );
+		$this->assertStringContainsString( '<input type="hidden" name="website_notice_settings[animate]" value="0">', $html );
+		$this->assertStringContainsString( 'Slide in from the top on the homepage', $html );
 		$this->assertStringContainsString( '[website_notice]', $html );
 		$this->assertStringContainsString( 'website_notice();', $html );
 		// An unchecked checkbox sends nothing: the hidden 0 makes "off" a real value.
 		$this->assertStringContainsString( '<input type="hidden" name="website_notice_settings[dismissible]" value="0">', $html );
 		$this->assertStringContainsString( '<input type="hidden" name="website_notice_settings[delete_on_uninstall]" value="0">', $html );
 		$this->assertStringNotContainsString( 'contrast ratio', $html );
+	}
+
+	/**
+	 * Saved numbers fill their fields.
+	 */
+	public function test_saved_numbers_fill_the_fields(): void {
+		update_option(
+			Settings::OPTION,
+			array(
+				'font_size'   => 14,
+				'line_height' => 1.5,
+			)
+		);
+		SettingsPage::fields();
+		$html = $this->page();
+
+		$this->assertStringContainsString( 'name="website_notice_settings[font_size]" value="14"', $html );
+		$this->assertStringContainsString( 'name="website_notice_settings[line_height]" value="1.5"', $html );
 	}
 
 	/**
