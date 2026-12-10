@@ -4,7 +4,7 @@ Tags: announcement, notice bar, top bar, promo bar, banner
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,10 @@ Editors and Administrators: a message shows on every page, so messages use the p
 Use `var(--website-notice-height, 0px)`. See README.md on GitHub.
 
 == Changelog ==
+
+= 0.3.0 =
+* Padding settings in pixels: top and bottom, left and right. Empty is 0.5em top and bottom (it was 0.25em) and 1em on the sides.
+* Fix: with the slide-in on, a strip of the page's background no longer shows above the header. The bar's colour is there from the first paint and its message slides in; closing folds the bar up.
 
 = 0.2.0 =
 * Font size in pixels (empty follows the theme). A Small or Large size saved by 0.1.0 is dropped.

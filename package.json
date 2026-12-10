@@ -1,6 +1,6 @@
 {
 	"name": "website-notice",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"private": true,
 	"description": "An accessible announcement bar above the site's header, for any WordPress theme.",
 	"license": "GPL-2.0-or-later",
