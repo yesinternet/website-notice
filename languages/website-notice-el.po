@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: website-notice.php
-#: includes/PostType.php:151
+#: includes/PostType.php:153
 #: build/bar/index.js:1
 msgid "Website Notice"
 msgstr "Website Notice"
@@ -76,7 +76,7 @@ msgid "The end date is before the start date: the message won’t show."
 msgstr "Η ημερομηνία λήξης είναι πριν από την ημερομηνία έναρξης: το μήνυμα δεν θα εμφανιστεί."
 
 #: includes/Admin/Fields.php:101
-#: includes/PostType.php:150
+#: includes/PostType.php:152
 msgid "Message"
 msgstr "Μήνυμα"
 
@@ -111,189 +111,177 @@ msgid "Until %s"
 msgstr "Έως %s"
 
 #: includes/Admin/SettingsPage.php:48
-#: includes/Admin/SettingsPage.php:106
+#: includes/Admin/SettingsPage.php:108
 msgid "Website Notice settings"
 msgstr "Ρυθμίσεις Website Notice"
 
 #: includes/Admin/SettingsPage.php:49
-#: includes/Admin/SettingsPage.php:199
+#: includes/Admin/SettingsPage.php:203
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: includes/Admin/SettingsPage.php:108
-#: includes/Settings.php:209
+#: includes/Admin/SettingsPage.php:110
+#: includes/Settings.php:244
 msgid "The text and background colours have a contrast ratio below 4.5:1, so some visitors may not be able to read the bar."
 msgstr "Τα χρώματα κειμένου και φόντου έχουν λόγο αντίθεσης κάτω από 4,5:1, οπότε κάποιοι επισκέπτες μπορεί να μη διαβάζουν τη μπάρα."
 
 #. translators: 1: the fewest seconds, 2: the most.
-#: includes/Admin/SettingsPage.php:137
+#: includes/Admin/SettingsPage.php:220
 #, php-format
 msgid "How long each message shows when there are several, from %1$d to %2$d seconds."
 msgstr "Πόση ώρα εμφανίζεται κάθε μήνυμα όταν είναι περισσότερα από ένα, από %1$d έως %2$d δευτερόλεπτα."
 
-#: includes/Admin/SettingsPage.php:212
+#: includes/Admin/SettingsPage.php:251
 msgid "At the top of every page"
 msgstr "Στην κορυφή κάθε σελίδας"
 
-#: includes/Admin/SettingsPage.php:213
+#: includes/Admin/SettingsPage.php:252
 msgid "Works with any theme that calls wp_body_open(), as almost all do. If the bar is also placed as a block, it shows only once."
 msgstr "Λειτουργεί με κάθε θέμα που καλεί τη wp_body_open(), όπως σχεδόν όλα. Αν η μπάρα έχει τοποθετηθεί και ως μπλοκ, εμφανίζεται μόνο μία φορά."
 
-#: includes/Admin/SettingsPage.php:216
+#: includes/Admin/SettingsPage.php:255
 msgid "Only where I place it"
 msgstr "Μόνο όπου την τοποθετώ"
 
 #. translators: 1: the shortcode, 2: the template tag.
-#: includes/Admin/SettingsPage.php:218
+#: includes/Admin/SettingsPage.php:257
 #, php-format
 msgid "Block themes: add the Website Notice block to the header in Appearance → Editor. Classic themes: add %1$s to a page, or %2$s to a template."
 msgstr "Θέματα μπλοκ: προσθέστε το μπλοκ Website Notice στην κεφαλίδα, από Εμφάνιση → Επεξεργαστής. Κλασικά θέματα: προσθέστε το %1$s σε μια σελίδα ή το %2$s σε ένα πρότυπο."
 
-#: includes/Admin/SettingsPage.php:222
+#: includes/Admin/SettingsPage.php:261
 msgid "Centre"
 msgstr "Κέντρο"
 
-#: includes/Admin/SettingsPage.php:223
+#: includes/Admin/SettingsPage.php:262
 msgid "Start"
 msgstr "Αρχή"
 
-#: includes/Admin/SettingsPage.php:226
-msgid "Small"
-msgstr "Μικρό"
-
-#: includes/Admin/SettingsPage.php:227
-msgid "Normal"
-msgstr "Κανονικό"
-
-#: includes/Admin/SettingsPage.php:228
-msgid "Large"
-msgstr "Μεγάλο"
-
-#: includes/Admin/SettingsPage.php:241
+#: includes/Admin/SettingsPage.php:279
 msgid "Let visitors close the bar"
 msgstr "Οι επισκέπτες μπορούν να κλείνουν τη μπάρα"
 
-#: includes/Admin/SettingsPage.php:242
+#: includes/Admin/SettingsPage.php:280
 msgid "Remembered in their browser until the messages change."
 msgstr "Το θυμάται ο φυλλομετρητής τους μέχρι να αλλάξουν τα μηνύματα."
 
-#: includes/Admin/SettingsPage.php:245
+#: includes/Admin/SettingsPage.php:283
 msgid "Delete all messages when the plugin is deleted"
 msgstr "Διαγραφή όλων των μηνυμάτων όταν διαγράφεται το πρόσθετο"
 
-#: includes/Admin/SettingsPage.php:246
+#: includes/Admin/SettingsPage.php:284
 msgid "The settings are always deleted."
 msgstr "Οι ρυθμίσεις διαγράφονται πάντα."
 
-#: includes/Block.php:149
+#: includes/Block.php:153
 msgid "Pause the messages"
 msgstr "Παύση μηνυμάτων"
 
-#: includes/Block.php:150
+#: includes/Block.php:154
 msgid "Play the messages"
 msgstr "Συνέχεια μηνυμάτων"
 
-#: includes/Block.php:170
+#: includes/Block.php:174
 msgctxt "slide role description"
 msgid "message"
 msgstr "μήνυμα"
 
 #. translators: 1: the message's number, 2: how many messages there are.
-#: includes/Block.php:172
+#: includes/Block.php:176
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d από %2$d"
 
-#: includes/Block.php:184
+#: includes/Block.php:188
 msgid "Previous message"
 msgstr "Προηγούμενο μήνυμα"
 
-#: includes/Block.php:189
+#: includes/Block.php:193
 msgid "Next message"
 msgstr "Επόμενο μήνυμα"
 
-#: includes/Block.php:193
+#: includes/Block.php:197
 msgctxt "role description"
 msgid "carousel"
 msgstr "καρουζέλ"
 
-#: includes/Block.php:194
+#: includes/Block.php:198
 msgid "Announcements"
 msgstr "Ανακοινώσεις"
 
-#: includes/Block.php:224
+#: includes/Block.php:228
 msgid "Close announcements"
 msgstr "Κλείσιμο ανακοινώσεων"
 
-#: includes/PostType.php:115
+#: includes/PostType.php:117
 msgid "Name (only in this list)"
 msgstr "Όνομα (μόνο σε αυτή τη λίστα)"
 
-#: includes/PostType.php:128
-#: includes/PostType.php:129
 #: includes/PostType.php:130
 #: includes/PostType.php:131
-#: includes/PostType.php:162
+#: includes/PostType.php:132
+#: includes/PostType.php:133
+#: includes/PostType.php:164
 msgid "Message updated."
 msgstr "Το μήνυμα ενημερώθηκε."
 
-#: includes/PostType.php:133
-#: includes/PostType.php:161
+#: includes/PostType.php:135
+#: includes/PostType.php:163
 msgid "Message published."
 msgstr "Το μήνυμα δημοσιεύτηκε."
 
-#: includes/PostType.php:134
+#: includes/PostType.php:136
 msgid "Message saved."
 msgstr "Το μήνυμα αποθηκεύτηκε."
 
-#: includes/PostType.php:135
+#: includes/PostType.php:137
 msgid "Message submitted."
 msgstr "Το μήνυμα υποβλήθηκε."
 
-#: includes/PostType.php:136
-#: includes/PostType.php:163
+#: includes/PostType.php:138
+#: includes/PostType.php:165
 msgid "Message scheduled."
 msgstr "Το μήνυμα προγραμματίστηκε."
 
-#: includes/PostType.php:137
+#: includes/PostType.php:139
 msgid "Message draft updated."
 msgstr "Το πρόχειρο του μηνύματος ενημερώθηκε."
 
-#: includes/PostType.php:149
-#: includes/PostType.php:152
+#: includes/PostType.php:151
+#: includes/PostType.php:154
 msgid "Messages"
 msgstr "Μηνύματα"
 
-#: includes/PostType.php:153
-#: includes/PostType.php:154
+#: includes/PostType.php:155
+#: includes/PostType.php:156
 msgid "Add New Message"
 msgstr "Προσθήκη μηνύματος"
 
-#: includes/PostType.php:155
+#: includes/PostType.php:157
 msgid "Edit Message"
 msgstr "Επεξεργασία μηνύματος"
 
-#: includes/PostType.php:156
+#: includes/PostType.php:158
 msgid "New Message"
 msgstr "Νέο μήνυμα"
 
-#: includes/PostType.php:157
+#: includes/PostType.php:159
 msgid "View Message"
 msgstr "Προβολή μηνύματος"
 
-#: includes/PostType.php:158
+#: includes/PostType.php:160
 msgid "Search Messages"
 msgstr "Αναζήτηση μηνυμάτων"
 
-#: includes/PostType.php:159
+#: includes/PostType.php:161
 msgid "No messages found."
 msgstr "Δεν βρέθηκαν μηνύματα."
 
-#: includes/PostType.php:160
+#: includes/PostType.php:162
 msgid "No messages found in Trash."
 msgstr "Δεν βρέθηκαν μηνύματα στα διαγραμμένα."
 
-#: includes/PostType.php:164
+#: includes/PostType.php:166
 msgid "Message reverted to draft."
 msgstr "Το μήνυμα επέστρεψε σε πρόχειρο."
 
@@ -302,40 +290,40 @@ msgid "Sorry, you are not allowed to read messages."
 msgstr "Δεν επιτρέπεται να διαβάσετε τα μηνύματα."
 
 #. translators: %s: a setting's label, e.g. "Seconds per message".
-#: includes/Settings.php:202
+#: includes/Settings.php:237
 #, php-format
 msgid "%s: that value isn’t allowed, so the previous one was kept."
 msgstr "%s: αυτή η τιμή δεν επιτρέπεται, οπότε κρατήθηκε η προηγούμενη."
 
-#: includes/Settings.php:221
+#: includes/Settings.php:256
 msgid "Seconds per message"
 msgstr "Δευτερόλεπτα ανά μήνυμα"
 
-#: includes/Settings.php:222
+#: includes/Settings.php:257
 msgid "Placement"
 msgstr "Θέση"
 
-#: includes/Settings.php:223
+#: includes/Settings.php:258
 msgid "Background colour"
 msgstr "Χρώμα φόντου"
 
-#: includes/Settings.php:224
+#: includes/Settings.php:259
 msgid "Text colour"
 msgstr "Χρώμα κειμένου"
 
-#: includes/Settings.php:225
+#: includes/Settings.php:260
 msgid "Alignment"
 msgstr "Στοίχιση"
 
-#: includes/Settings.php:226
+#: includes/Settings.php:261
 msgid "Font size"
 msgstr "Μέγεθος γραμμάτων"
 
-#: includes/Settings.php:227
+#: includes/Settings.php:264
 msgid "Close button"
 msgstr "Κουμπί κλεισίματος"
 
-#: includes/Settings.php:228
+#: includes/Settings.php:265
 msgid "Uninstall"
 msgstr "Απεγκατάσταση"
 
@@ -392,3 +380,37 @@ msgstr "Λήψη της τελευταίας έκδοσης"
 #: includes/Updater.php:151
 msgid "The release details can’t be loaded from GitHub right now. Please try again later."
 msgstr "Τα στοιχεία της έκδοσης δεν μπορούν να φορτωθούν από το GitHub αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα."
+
+#. translators: Pixels, the unit after the font size field.
+#: includes/Admin/SettingsPage.php:227
+msgctxt "pixels"
+msgid "px"
+msgstr "px"
+
+#. translators: 1: the smallest size, 2: the largest, in pixels.
+#: includes/Admin/SettingsPage.php:229
+#, php-format
+msgid "From %1$d to %2$d pixels. Leave it empty to use the theme’s text size."
+msgstr "Από %1$d έως %2$d pixel. Αφήστε το κενό για να χρησιμοποιείται το μέγεθος κειμένου του θέματος."
+
+#. translators: 1: the smallest line height, 2: the largest.
+#: includes/Admin/SettingsPage.php:237
+#, php-format
+msgid "A multiple of the font size, from %1$d to %2$d."
+msgstr "Πολλαπλάσιο του μεγέθους των γραμμάτων, από %1$d έως %2$d."
+
+#: includes/Admin/SettingsPage.php:275
+msgid "Slide in from the top on the homepage"
+msgstr "Εμφάνιση με ολίσθηση από πάνω στην αρχική σελίδα"
+
+#: includes/Admin/SettingsPage.php:276
+msgid "The bar slides down each time the homepage opens, and slides up when a visitor closes it. Visitors who ask their device for less motion see it without the animation."
+msgstr "Η μπάρα κατεβαίνει κάθε φορά που ανοίγει η αρχική σελίδα και ανεβαίνει όταν ένας επισκέπτης την κλείνει. Οι επισκέπτες που έχουν ζητήσει λιγότερη κίνηση από τη συσκευή τους τη βλέπουν χωρίς το εφέ."
+
+#: includes/Settings.php:262
+msgid "Line height"
+msgstr "Ύψος γραμμής"
+
+#: includes/Settings.php:263
+msgid "Animation"
+msgstr "Κίνηση"

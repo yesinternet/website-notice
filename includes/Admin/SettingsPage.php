@@ -82,7 +82,9 @@ final class SettingsPage {
 			'background'          => 'color',
 			'color'               => 'color',
 			'align'               => 'radios',
-			'size'                => 'radios',
+			'font_size'           => 'number',
+			'line_height'         => 'number',
+			'animate'             => 'checkbox',
 			'dismissible'         => 'checkbox',
 			'delete_on_uninstall' => 'checkbox',
 		);
@@ -126,15 +128,17 @@ final class SettingsPage {
 		$id    = 'website-notice-' . str_replace( '_', '-', $key );
 		switch ( $args['type'] ) {
 			case 'number':
+				$number = self::numbers()[ $key ];
 				printf(
-					'<input type="number" id="%1$s" name="%2$s" value="%3$d" min="%4$d" max="%5$d" step="1" class="small-text" aria-describedby="%1$s-help"><p class="description" id="%1$s-help">%6$s</p>',
+					'<input type="number" id="%1$s" name="%2$s" value="%3$s" min="%4$s" max="%5$s" step="%6$s" class="small-text" aria-describedby="%1$s-help">%7$s<p class="description" id="%1$s-help">%8$s</p>',
 					esc_attr( $id ),
 					esc_attr( $name ),
-					(int) $value,
-					(int) Settings::SECONDS_MIN,
-					(int) Settings::SECONDS_MAX,
-					/* translators: 1: the fewest seconds, 2: the most. */
-					esc_html( sprintf( __( 'How long each message shows when there are several, from %1$d to %2$d seconds.', 'website-notice' ), Settings::SECONDS_MIN, Settings::SECONDS_MAX ) )
+					esc_attr( 'font_size' === $key && 0 === $value ? '' : (string) $value ),
+					esc_attr( (string) $number[0] ),
+					esc_attr( (string) $number[1] ),
+					esc_attr( $number[2] ),
+					'' === $number[3] ? '' : ' ' . esc_html( $number[3] ),
+					esc_html( $number[4] )
 				);
 				return;
 			case 'color':
@@ -201,6 +205,41 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Each number field's minimum, maximum, step, unit and description.
+	 *
+	 * @return array<string, array{0: int, 1: int, 2: string, 3: string, 4: string}>
+	 */
+	private static function numbers(): array {
+		return array(
+			'seconds'     => array(
+				Settings::SECONDS_MIN,
+				Settings::SECONDS_MAX,
+				'1',
+				'',
+				/* translators: 1: the fewest seconds, 2: the most. */
+				sprintf( __( 'How long each message shows when there are several, from %1$d to %2$d seconds.', 'website-notice' ), Settings::SECONDS_MIN, Settings::SECONDS_MAX ),
+			),
+			'font_size'   => array(
+				Settings::FONT_SIZE_MIN,
+				Settings::FONT_SIZE_MAX,
+				'1',
+				/* translators: Pixels, the unit after the font size field. */
+				_x( 'px', 'pixels', 'website-notice' ),
+				/* translators: 1: the smallest size, 2: the largest, in pixels. */
+				sprintf( __( 'From %1$d to %2$d pixels. Leave it empty to use the theme’s text size.', 'website-notice' ), Settings::FONT_SIZE_MIN, Settings::FONT_SIZE_MAX ),
+			),
+			'line_height' => array(
+				Settings::LINE_HEIGHT_MIN,
+				Settings::LINE_HEIGHT_MAX,
+				'0.1',
+				'',
+				/* translators: 1: the smallest line height, 2: the largest. */
+				sprintf( __( 'A multiple of the font size, from %1$d to %2$d.', 'website-notice' ), Settings::LINE_HEIGHT_MIN, Settings::LINE_HEIGHT_MAX ),
+			),
+		);
+	}
+
+	/**
 	 * Each radio choice: its label and an optional description (may contain <code>).
 	 *
 	 * @return array<string, array<string, array{0: string, 1: string}>>
@@ -222,11 +261,6 @@ final class SettingsPage {
 				'center' => array( __( 'Centre', 'website-notice' ), '' ),
 				'start'  => array( __( 'Start', 'website-notice' ), '' ),
 			),
-			'size'      => array(
-				'small'  => array( __( 'Small', 'website-notice' ), '' ),
-				'normal' => array( __( 'Normal', 'website-notice' ), '' ),
-				'large'  => array( __( 'Large', 'website-notice' ), '' ),
-			),
 		);
 	}
 
@@ -237,6 +271,10 @@ final class SettingsPage {
 	 */
 	private static function checkbox_labels(): array {
 		return array(
+			'animate'             => array(
+				__( 'Slide in from the top on the homepage', 'website-notice' ),
+				__( 'The bar slides down each time the homepage opens, and slides up when a visitor closes it. Visitors who ask their device for less motion see it without the animation.', 'website-notice' ),
+			),
 			'dismissible'         => array(
 				__( 'Let visitors close the bar', 'website-notice' ),
 				__( 'Remembered in their browser until the messages change.', 'website-notice' ),

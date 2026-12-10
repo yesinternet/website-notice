@@ -17,7 +17,9 @@ export const DEFAULTS = {
 	background: '#1e1e1e',
 	color: '#ffffff',
 	align: 'center',
-	size: 'normal',
+	font_size: 0,
+	line_height: 1,
+	animate: false,
 	dismissible: false,
 	delete_on_uninstall: false,
 };

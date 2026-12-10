@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T13:34:21+00:00\n"
+"POT-Creation-Date: 2026-12-10T08:43:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: website-notice\n"
@@ -111,77 +111,91 @@ msgid "Until %s"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:48
-#: includes/Admin/SettingsPage.php:106
+#: includes/Admin/SettingsPage.php:108
 msgid "Website Notice settings"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:49
-#: includes/Admin/SettingsPage.php:199
+#: includes/Admin/SettingsPage.php:203
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:108
-#: includes/Settings.php:209
+#: includes/Admin/SettingsPage.php:110
+#: includes/Settings.php:244
 msgid "The text and background colours have a contrast ratio below 4.5:1, so some visitors may not be able to read the bar."
 msgstr ""
 
 #. translators: 1: the fewest seconds, 2: the most.
-#: includes/Admin/SettingsPage.php:137
+#: includes/Admin/SettingsPage.php:220
 #, php-format
 msgid "How long each message shows when there are several, from %1$d to %2$d seconds."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:212
+#. translators: Pixels, the unit after the font size field.
+#: includes/Admin/SettingsPage.php:227
+msgctxt "pixels"
+msgid "px"
+msgstr ""
+
+#. translators: 1: the smallest size, 2: the largest, in pixels.
+#: includes/Admin/SettingsPage.php:229
+#, php-format
+msgid "From %1$d to %2$d pixels. Leave it empty to use the theme’s text size."
+msgstr ""
+
+#. translators: 1: the smallest line height, 2: the largest.
+#: includes/Admin/SettingsPage.php:237
+#, php-format
+msgid "A multiple of the font size, from %1$d to %2$d."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:251
 msgid "At the top of every page"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:213
+#: includes/Admin/SettingsPage.php:252
 msgid "Works with any theme that calls wp_body_open(), as almost all do. If the bar is also placed as a block, it shows only once."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:216
+#: includes/Admin/SettingsPage.php:255
 msgid "Only where I place it"
 msgstr ""
 
 #. translators: 1: the shortcode, 2: the template tag.
-#: includes/Admin/SettingsPage.php:218
+#: includes/Admin/SettingsPage.php:257
 #, php-format
 msgid "Block themes: add the Website Notice block to the header in Appearance → Editor. Classic themes: add %1$s to a page, or %2$s to a template."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:222
+#: includes/Admin/SettingsPage.php:261
 msgid "Centre"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:223
+#: includes/Admin/SettingsPage.php:262
 msgid "Start"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:226
-msgid "Small"
+#: includes/Admin/SettingsPage.php:275
+msgid "Slide in from the top on the homepage"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:227
-msgid "Normal"
+#: includes/Admin/SettingsPage.php:276
+msgid "The bar slides down each time the homepage opens, and slides up when a visitor closes it. Visitors who ask their device for less motion see it without the animation."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:228
-msgid "Large"
-msgstr ""
-
-#: includes/Admin/SettingsPage.php:241
+#: includes/Admin/SettingsPage.php:279
 msgid "Let visitors close the bar"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:242
+#: includes/Admin/SettingsPage.php:280
 msgid "Remembered in their browser until the messages change."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:245
+#: includes/Admin/SettingsPage.php:283
 msgid "Delete all messages when the plugin is deleted"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:246
+#: includes/Admin/SettingsPage.php:284
 msgid "The settings are always deleted."
 msgstr ""
 
@@ -193,43 +207,43 @@ msgstr ""
 msgid "Get the latest release"
 msgstr ""
 
-#: includes/Block.php:149
+#: includes/Block.php:153
 msgid "Pause the messages"
 msgstr ""
 
-#: includes/Block.php:150
+#: includes/Block.php:154
 msgid "Play the messages"
 msgstr ""
 
-#: includes/Block.php:170
+#: includes/Block.php:174
 msgctxt "slide role description"
 msgid "message"
 msgstr ""
 
 #. translators: 1: the message's number, 2: how many messages there are.
-#: includes/Block.php:172
+#: includes/Block.php:176
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: includes/Block.php:184
+#: includes/Block.php:188
 msgid "Previous message"
 msgstr ""
 
-#: includes/Block.php:189
+#: includes/Block.php:193
 msgid "Next message"
 msgstr ""
 
-#: includes/Block.php:193
+#: includes/Block.php:197
 msgctxt "role description"
 msgid "carousel"
 msgstr ""
 
-#: includes/Block.php:194
+#: includes/Block.php:198
 msgid "Announcements"
 msgstr ""
 
-#: includes/Block.php:224
+#: includes/Block.php:228
 msgid "Close announcements"
 msgstr ""
 
@@ -310,40 +324,48 @@ msgid "Sorry, you are not allowed to read messages."
 msgstr ""
 
 #. translators: %s: a setting's label, e.g. "Seconds per message".
-#: includes/Settings.php:202
+#: includes/Settings.php:237
 #, php-format
 msgid "%s: that value isn’t allowed, so the previous one was kept."
 msgstr ""
 
-#: includes/Settings.php:221
+#: includes/Settings.php:256
 msgid "Seconds per message"
 msgstr ""
 
-#: includes/Settings.php:222
+#: includes/Settings.php:257
 msgid "Placement"
 msgstr ""
 
-#: includes/Settings.php:223
+#: includes/Settings.php:258
 msgid "Background colour"
 msgstr ""
 
-#: includes/Settings.php:224
+#: includes/Settings.php:259
 msgid "Text colour"
 msgstr ""
 
-#: includes/Settings.php:225
+#: includes/Settings.php:260
 msgid "Alignment"
 msgstr ""
 
-#: includes/Settings.php:226
+#: includes/Settings.php:261
 msgid "Font size"
 msgstr ""
 
-#: includes/Settings.php:227
+#: includes/Settings.php:262
+msgid "Line height"
+msgstr ""
+
+#: includes/Settings.php:263
+msgid "Animation"
+msgstr ""
+
+#: includes/Settings.php:264
 msgid "Close button"
 msgstr ""
 
-#: includes/Settings.php:228
+#: includes/Settings.php:265
 msgid "Uninstall"
 msgstr ""
 

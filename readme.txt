@@ -17,7 +17,8 @@ Write short messages (bold, italic, links and text colour), switch them on, and 
 * Works with any theme: automatic at the top of every page, or only where you place the Website Notice block, the `[website_notice]` shortcode or the `website_notice()` template tag.
 * Accessible (WCAG 2.2 AA): pause, previous and next buttons, stops on hover and focus, no movement with reduced motion, screen-reader labels, 24 px targets.
 * No layout shift: the bar has its final size before any script runs.
-* Colours, alignment and font size in Settings, as CSS custom properties a theme can override.
+* Colours, alignment, font size in pixels and line height in Settings, as CSS custom properties a theme can override.
+* Optional slide-in from the top on the homepage, without moving the page.
 * Optional close button, remembered until the messages change.
 * `--website-notice-height` on `<html>` for sticky headers.
 * Updates from GitHub releases, from the Plugins screen.

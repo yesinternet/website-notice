@@ -35,7 +35,7 @@ updater findings (§3.10); a tagged release installs as an update from the site'
 | Rendering | One dynamic, interactive block renders the bar everywhere (approach A) |
 | Block-theme placement | Automatic by default; a setting limits it to where the block or shortcode is placed |
 | Classic-theme placement | Automatic at `wp_body_open`; for themes that never call it, a documented template tag and shortcode. No JavaScript that moves the bar |
-| Appearance settings | Background, text colour, alignment, font size. No colour per message |
+| Appearance settings | Background, text colour, alignment, font size (px), line height, optional slide-in on the homepage. No colour per message |
 | Message editor | The full classic editor (untrimmed); block editor off for the type |
 | Output HTML | `a` (href, target, rel), `strong`, `em`, `b`, `i`, `span` (style limited to `color`, `background-color`, `text-decoration`) |
 | Dismiss | Optional setting, off by default; remembered in `localStorage` until the messages change |
@@ -111,7 +111,9 @@ in this list)". The title is a name for the admin list; the message is `post_con
 | `background` | `#1e1e1e` | hex colour (`sanitize_hex_color`) |
 | `color` | `#ffffff` | hex colour |
 | `align` | `center` | `center`, `start` |
-| `size` | `normal` | `small` (0.875em), `normal` (1em), `large` (1.125em) |
+| `font_size` | 0 | 0 (the theme's size, `1em`; empty in the form) or whole pixels 10–40 |
+| `line_height` | 1.0 | number 1–3, rounded to 2 decimals |
+| `animate` | false | boolean: slide in on the homepage, slide up when closed |
 | `dismissible` | false | boolean |
 | `delete_on_uninstall` | false | boolean |
 
@@ -194,9 +196,10 @@ in the inserter.
 
 - `.wp-block-website-notice-bar` uses `background: var(--website-notice-bg)`, `color:
   var(--website-notice-color)`, `font-size: var(--website-notice-font-size)`, `font-family:
-  inherit`, `line-height: 1.4`, `text-align: var(--website-notice-align)`, padding in `em`.
+  inherit`, `line-height: var(--website-notice-line-height)`, `text-align:
+  var(--website-notice-align)`, padding in `em`. The message text has no padding of its own.
 - The settings are printed with `wp_add_inline_style` as
-  `:where(.wp-block-website-notice-bar){--website-notice-bg:…;--website-notice-color:…;--website-notice-font-size:…;--website-notice-align:…}`.
+  `:where(.wp-block-website-notice-bar){--website-notice-bg:…;--website-notice-color:…;--website-notice-font-size:…;--website-notice-line-height:…;--website-notice-align:…}`.
   Zero specificity: any theme rule overrides them. The base stylesheet carries the same defaults.
 - Links: `color: inherit`, always underlined, padding so they are at least 24 px tall.
 - Slides: one grid cell (`grid-area: 1 / 1`) so the tallest sets the height; hidden slides
@@ -207,6 +210,12 @@ in the inserter.
 - Wide screens (`min-width: 64em`): message centred with a balancing column, as in Evathlon.
 - `prefers-reduced-motion: reduce`: no transition, pause button `display: none`.
 - `.website-notice-dismissed .wp-block-website-notice-bar { display: none; }`
+- Slide (setting `animate`): the bar gets `is-animated`, and on the homepage (`is_front_page()`)
+  `is-entering` too. Under `prefers-reduced-motion: no-preference` only, `is-entering` runs
+  `website-notice-in` (0.4s: `translateY(-100%)` with `clip-path: inset(100% 0 0 0)` to rest),
+  so the bar slides into its own reserved space: no layout shift, never over what is above it.
+  On close, `bar.js` adds `is-leaving` (`website-notice-out`, 0.3s, the reverse) and hides the
+  bar on `animationend` or after 500 ms.
 
 **`view.js`** (script module): Evathlon's `view.js` with the store renamed to `website-notice`.
 Rotation stops while hovered, while focus is inside, after the pause button, and with reduced
@@ -243,7 +252,8 @@ hidden but keep their space, so nothing moves when scripts arrive.
   one option and `Settings::sanitize`. Fields: Seconds per message, Placement (radio, each with a
   short how-to: block themes add the "Website Notice" block in the header template part; classic
   themes use `[website_notice]` or `<?php website_notice(); ?>`), Background and Text colour
-  (`wp-color-picker`), Alignment, Font size, "Let visitors close the bar", "Delete all messages
+  (`wp-color-picker`), Alignment, Font size (px), Line height, "Slide in from the top on the
+  homepage", "Let visitors close the bar", "Delete all messages
   when the plugin is deleted". A warning notice when text/background contrast is below 4.5:1.
   Plugin row link "Settings".
 
