@@ -36,7 +36,7 @@ The bar is printed once per page: if the block is in the header and placement is
 
 ## Appearance
 
-Settings → Background colour, Text colour, Alignment, Font size (in pixels; empty follows the theme), Line height (default 1). They are CSS custom properties with no specificity, so a theme can override any of them:
+Settings → Background colour, Text colour, Alignment, Font size (in pixels; empty follows the theme), Line height (default 1), Padding top and bottom and Padding left and right (in pixels; empty is 0.5em and 1em, which follow the font size). They are CSS custom properties with no specificity, so a theme can override any of them:
 
 ```css
 .wp-block-website-notice-bar {
@@ -44,13 +44,15 @@ Settings → Background colour, Text colour, Alignment, Font size (in pixels; em
 	--website-notice-color: #fff;
 	--website-notice-font-size: 15px;
 	--website-notice-line-height: 1.3;
+	--website-notice-padding-block: 6px;
+	--website-notice-padding-inline: 24px;
 	--website-notice-align: start;
 }
 ```
 
 The bar inherits the theme's font. Links take the text's colour and are always underlined.
 
-Settings → Animation → "Slide in from the top on the homepage": each time the homepage opens, the bar slides down into its space (the page below never moves), and when a visitor closes it, it slides back up on any page. Visitors who ask their device for less motion see no animation. The bar has `is-animated` while the setting is on and `is-entering` on the homepage.
+Settings → Animation → "Slide in from the top on the homepage": each time the homepage opens, the bar is in place with its colour from the first paint and its message slides down into it (the page below never moves); when a visitor closes it, the bar folds up on any page. Visitors who ask their device for less motion see no animation. The bar has `is-animated` while the setting is on and `is-entering` on the homepage.
 
 ## Sticky headers
 

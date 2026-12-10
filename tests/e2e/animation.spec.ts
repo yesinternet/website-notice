@@ -1,6 +1,7 @@
 /**
- * The optional slide: in from the top on the homepage, without moving the page; still on other
- * pages and for visitors who ask for less motion; up and away when closed.
+ * The optional slide: on the homepage the bar's colour is there from the first frame and its
+ * content slides in from the top, without moving the page; still on other pages and for
+ * visitors who ask for less motion; closing folds the bar up.
  */
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import type { Locator } from '@playwright/test';
@@ -28,6 +29,20 @@ const animation = ( bar: Locator ): Promise< string > =>
 	bar.evaluate( ( element ) => getComputedStyle( element ).animationName );
 
 /**
+ * The CSS animations of the bar's content (its children), without repeats.
+ *
+ * @param bar The bar.
+ */
+const contentAnimations = ( bar: Locator ): Promise< string[] > =>
+	bar.evaluate( ( element ) => [
+		...new Set(
+			[ ...element.children ]
+				.map( ( child ) => getComputedStyle( child ).animationName )
+				.filter( ( name ) => 'none' !== name )
+		),
+	] );
+
+/**
  * Waits until the bar's animations end.
  *
  * @param bar The bar.
@@ -35,7 +50,9 @@ const animation = ( bar: Locator ): Promise< string > =>
 const settled = ( bar: Locator ): Promise< unknown > =>
 	bar.evaluate( ( element ) =>
 		Promise.all(
-			element.getAnimations().map( ( running ) => running.finished )
+			element
+				.getAnimations( { subtree: true } )
+				.map( ( running ) => running.finished )
 		)
 	);
 
@@ -50,11 +67,35 @@ test( 'slides in on the homepage without moving the page', async ( {
 	await recordLayoutShifts( page );
 	await page.goto( '/' );
 	const bar = page.locator( BAR );
-	expect( await animation( bar ) ).toBe( 'website-notice-in' );
+	expect( await animation( bar ) ).toBe( 'none' );
+	expect( await contentAnimations( bar ) ).toEqual( [ 'website-notice-in' ] );
 	await settled( bar );
 	await expect( bar ).toBeVisible();
-	await expect( bar ).toHaveCSS( 'transform', 'none' );
+	await expect( bar.locator( '.website-notice__message' ) ).toHaveCSS(
+		'transform',
+		'none'
+	);
 	expect( await layoutShift( page ) ).toBe( 0 );
+} );
+
+test( 'the bar’s colour is there from the first frame', async ( { page } ) => {
+	await page.goto( '/' );
+	const bar = page.locator( BAR );
+	// The first frame of the slide: whatever is at the bar's top is the bar, not the page
+	// behind it (a white strip above a dark header).
+	const covered = await bar.evaluate( ( element ) => {
+		for ( const running of element.getAnimations( { subtree: true } ) ) {
+			running.pause();
+			running.currentTime = 0;
+		}
+		const box = element.getBoundingClientRect();
+		const hit = element.ownerDocument.elementFromPoint(
+			box.left + 5,
+			box.top + 2
+		);
+		return !! hit && element.contains( hit );
+	} );
+	expect( covered ).toBe( true );
 } );
 
 test( 'still on other pages', async ( { page, requestUtils } ) => {
@@ -66,6 +107,7 @@ test( 'still on other pages', async ( { page, requestUtils } ) => {
 	const bar = page.locator( BAR );
 	await expect( bar ).toBeVisible();
 	expect( await animation( bar ) ).toBe( 'none' );
+	expect( await contentAnimations( bar ) ).toEqual( [] );
 } );
 
 test( 'still for visitors who ask for less motion', async ( { page } ) => {
@@ -74,6 +116,7 @@ test( 'still for visitors who ask for less motion', async ( { page } ) => {
 	const bar = page.locator( BAR );
 	await expect( bar ).toBeVisible();
 	expect( await animation( bar ) ).toBe( 'none' );
+	expect( await contentAnimations( bar ) ).toEqual( [] );
 } );
 
 test( 'still when the setting is off', async ( { page, requestUtils } ) => {
@@ -82,30 +125,45 @@ test( 'still when the setting is off', async ( { page, requestUtils } ) => {
 	const bar = page.locator( BAR );
 	await expect( bar ).toBeVisible();
 	expect( await animation( bar ) ).toBe( 'none' );
+	expect( await contentAnimations( bar ) ).toEqual( [] );
 } );
 
-test( 'slides up when closed', async ( { page, requestUtils } ) => {
+test( 'folds up when closed', async ( { page, requestUtils } ) => {
 	await setSettings( requestUtils, { animate: true, dismissible: true } );
 	await page.goto( '/' );
 	const bar = page.locator( BAR );
 	await expect( bar ).toHaveAttribute( 'data-website-notice-ready', '' );
 	await settled( bar );
-	// Right after the click the bar is still there, sliding up.
+	// Right after the click the bar is still there, folding up: halfway, it is shorter and
+	// still at the top (it doesn't slide away and leave its space empty).
 	const leaving = await bar.evaluate( ( element ) => {
+		const before = element.getBoundingClientRect();
 		element
 			.querySelector< HTMLButtonElement >( '.website-notice__close' )
 			?.click();
+		const running = element.getAnimations();
+		const display = getComputedStyle( element ).display;
+		for ( const each of running ) {
+			each.pause();
+			each.currentTime = 150;
+		}
+		const halfway = element.getBoundingClientRect();
+		for ( const each of running ) {
+			each.play();
+		}
 		return {
-			display: getComputedStyle( element ).display,
-			running: element
-				.getAnimations()
-				.map(
-					( running ) => ( running as CSSAnimation ).animationName
-				),
+			display,
+			running: running.map(
+				( each ) => ( each as CSSAnimation ).animationName
+			),
+			shorter: halfway.height < before.height - 1,
+			top: halfway.top - before.top,
 		};
 	} );
 	expect( leaving.display ).not.toBe( 'none' );
 	expect( leaving.running ).toEqual( [ 'website-notice-out' ] );
+	expect( leaving.shorter ).toBe( true );
+	expect( leaving.top ).toBe( 0 );
 	await expect( bar ).toBeHidden();
 	expect( await heightVariable( page ) ).toBe( '0px' );
 	expect(

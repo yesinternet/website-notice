@@ -46,6 +46,8 @@ final class Settings_Test extends WP_UnitTestCase {
 				'align'               => 'center',
 				'font_size'           => 0,
 				'line_height'         => 1.0,
+				'padding_vertical'    => '',
+				'padding_horizontal'  => '',
 				'animate'             => false,
 				'dismissible'         => false,
 				'delete_on_uninstall' => false,
@@ -91,6 +93,15 @@ final class Settings_Test extends WP_UnitTestCase {
 		$this->assertNull( Settings::validate( 'line_height', '3.1' ) );
 		$this->assertNull( Settings::validate( 'line_height', '1,5' ) );
 		$this->assertNull( Settings::validate( 'line_height', 'normal' ) );
+		$this->assertSame( '', Settings::validate( 'padding_vertical', '' ) );
+		$this->assertSame( '', Settings::validate( 'padding_horizontal', ' ' ) );
+		$this->assertSame( 0, Settings::validate( 'padding_vertical', '0' ) );
+		$this->assertSame( 12, Settings::validate( 'padding_vertical', '12' ) );
+		$this->assertSame( 60, Settings::validate( 'padding_horizontal', 60 ) );
+		$this->assertNull( Settings::validate( 'padding_vertical', '61' ) );
+		$this->assertNull( Settings::validate( 'padding_vertical', '-1' ) );
+		$this->assertNull( Settings::validate( 'padding_horizontal', '4.5' ) );
+		$this->assertNull( Settings::validate( 'padding_horizontal', '1em' ) );
 		$this->assertTrue( Settings::validate( 'animate', '1' ) );
 		$this->assertNull( Settings::validate( 'animate', 'maybe' ) );
 		$this->assertNull( Settings::validate( 'size', 'large' ) );
@@ -166,19 +177,22 @@ final class Settings_Test extends WP_UnitTestCase {
 	 */
 	public function test_css(): void {
 		$this->assertSame(
-			':where(.wp-block-website-notice-bar){--website-notice-bg:#1e1e1e;--website-notice-color:#ffffff;--website-notice-font-size:1em;--website-notice-line-height:1;--website-notice-align:center}',
+			':where(.wp-block-website-notice-bar){--website-notice-bg:#1e1e1e;--website-notice-color:#ffffff;--website-notice-font-size:1em;--website-notice-line-height:1;--website-notice-padding-block:0.5em;--website-notice-padding-inline:1em;--website-notice-align:center}',
 			Settings::css()
 		);
 		update_option(
 			Settings::OPTION,
 			array(
-				'font_size'   => 14,
-				'line_height' => 1.5,
-				'align'       => 'start',
+				'font_size'          => 14,
+				'line_height'        => 1.5,
+				'padding_vertical'   => 0,
+				'padding_horizontal' => 20,
+				'align'              => 'start',
 			)
 		);
 		$this->assertStringContainsString( '--website-notice-font-size:14px', Settings::css() );
 		$this->assertStringContainsString( '--website-notice-line-height:1.5', Settings::css() );
+		$this->assertStringContainsString( '--website-notice-padding-block:0px;--website-notice-padding-inline:20px', Settings::css() );
 		$this->assertStringContainsString( '--website-notice-align:start', Settings::css() );
 	}
 
@@ -221,5 +235,28 @@ final class Settings_Test extends WP_UnitTestCase {
 		$this->assertSame( 200, $response->get_status() );
 		$this->assertSame( 10, Settings::get( 'seconds' ) );
 		$this->assertSame( 'manual', Settings::get( 'placement' ) );
+	}
+
+	/**
+	 * Through the REST API a padding is whole pixels or "" (the stylesheet's); anything else is
+	 * refused.
+	 */
+	public function test_rest_padding(): void {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$save = static function ( mixed $padding ): int {
+			$request = new WP_REST_Request( 'POST', '/wp/v2/settings' );
+			$request->set_body_params( array( Settings::OPTION => array( 'padding_vertical' => $padding ) ) );
+			return rest_do_request( $request )->get_status();
+		};
+
+		$this->assertSame( 200, $save( 12 ) );
+		$this->assertSame( 12, Settings::get( 'padding_vertical' ) );
+		$this->assertSame( 200, $save( 0 ) );
+		$this->assertSame( 0, Settings::get( 'padding_vertical' ) );
+		$this->assertSame( 200, $save( '' ) );
+		$this->assertSame( '', Settings::get( 'padding_vertical' ) );
+		$this->assertSame( 400, $save( 'abc' ) );
+		$this->assertSame( 400, $save( 61 ) );
+		$this->assertSame( '', Settings::get( 'padding_vertical' ) );
 	}
 }

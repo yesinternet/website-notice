@@ -3,7 +3,7 @@
  * Plugin Name:       Website Notice
  * Plugin URI:        https://github.com/yesinternet/website-notice
  * Description:       An accessible announcement bar above the site's header, for any theme: one message as text, several as a slider.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            YES Internet
@@ -21,7 +21,7 @@ namespace WebsiteNotice;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEBSITE_NOTICE_VERSION', '0.2.0' );
+define( 'WEBSITE_NOTICE_VERSION', '0.3.0' );
 define( 'WEBSITE_NOTICE_FILE', __FILE__ );
 define( 'WEBSITE_NOTICE_DIR', plugin_dir_path( __FILE__ ) );
 

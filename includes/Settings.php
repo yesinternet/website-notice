@@ -34,6 +34,12 @@ final class Settings {
 	public const LINE_HEIGHT_MAX = 3;
 
 	/**
+	 * Padding in pixels, from 0; "" means the stylesheet's (0.5em top and bottom, 1em on the
+	 * sides), which follows the font size.
+	 */
+	public const PADDING_MAX = 60;
+
+	/**
 	 * Runs on `plugins_loaded`.
 	 */
 	public static function init(): void {
@@ -88,6 +94,8 @@ final class Settings {
 								'minimum' => self::LINE_HEIGHT_MIN,
 								'maximum' => self::LINE_HEIGHT_MAX,
 							),
+							'padding_vertical'    => self::padding_schema(),
+							'padding_horizontal'  => self::padding_schema(),
 							'animate'             => array( 'type' => 'boolean' ),
 							'dismissible'         => array( 'type' => 'boolean' ),
 							'delete_on_uninstall' => array( 'type' => 'boolean' ),
@@ -112,6 +120,8 @@ final class Settings {
 			'align'               => 'center',
 			'font_size'           => 0,
 			'line_height'         => 1.0,
+			'padding_vertical'    => '',
+			'padding_horizontal'  => '',
 			'animate'             => false,
 			'dismissible'         => false,
 			'delete_on_uninstall' => false,
@@ -200,6 +210,22 @@ final class Settings {
 					return null;
 				}
 				return round( $height, 2 );
+			case 'padding_vertical':
+			case 'padding_horizontal':
+				if ( is_string( $value ) && '' === trim( $value ) ) {
+					return '';
+				}
+				$padding = is_int( $value ) || is_string( $value ) ? filter_var(
+					$value,
+					FILTER_VALIDATE_INT,
+					array(
+						'options' => array(
+							'min_range' => 0,
+							'max_range' => self::PADDING_MAX,
+						),
+					)
+				) : false;
+				return false === $padding ? null : $padding;
 			case 'animate':
 			case 'dismissible':
 			case 'delete_on_uninstall':
@@ -260,6 +286,8 @@ final class Settings {
 			'align'               => __( 'Alignment', 'website-notice' ),
 			'font_size'           => __( 'Font size', 'website-notice' ),
 			'line_height'         => __( 'Line height', 'website-notice' ),
+			'padding_vertical'    => __( 'Padding top and bottom', 'website-notice' ),
+			'padding_horizontal'  => __( 'Padding left and right', 'website-notice' ),
 			'animate'             => __( 'Animation', 'website-notice' ),
 			'dismissible'         => __( 'Close button', 'website-notice' ),
 			'delete_on_uninstall' => __( 'Uninstall', 'website-notice' ),
@@ -285,12 +313,28 @@ final class Settings {
 	public static function css(): string {
 		$settings = self::all();
 		return sprintf(
-			':where(.wp-block-website-notice-bar){--website-notice-bg:%1$s;--website-notice-color:%2$s;--website-notice-font-size:%3$s;--website-notice-line-height:%4$s;--website-notice-align:%5$s}',
+			':where(.wp-block-website-notice-bar){--website-notice-bg:%1$s;--website-notice-color:%2$s;--website-notice-font-size:%3$s;--website-notice-line-height:%4$s;--website-notice-padding-block:%5$s;--website-notice-padding-inline:%6$s;--website-notice-align:%7$s}',
 			$settings['background'],
 			$settings['color'],
 			$settings['font_size'] ? $settings['font_size'] . 'px' : '1em',
 			(string) $settings['line_height'],
+			'' === $settings['padding_vertical'] ? '0.5em' : $settings['padding_vertical'] . 'px',
+			'' === $settings['padding_horizontal'] ? '1em' : $settings['padding_horizontal'] . 'px',
 			$settings['align']
+		);
+	}
+
+	/**
+	 * A padding's schema in the REST API: whole pixels, or "" for the stylesheet's.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function padding_schema(): array {
+		return array(
+			'type'      => array( 'integer', 'string' ),
+			'minimum'   => 0,
+			'maximum'   => self::PADDING_MAX,
+			'maxLength' => 0,
 		);
 	}
 

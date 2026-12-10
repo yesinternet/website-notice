@@ -1,6 +1,7 @@
 /**
  * No message: no bar. One message: plain text, its link underlined and tall enough to tap, the
  * height variable right, readable focus, no axe violations. Struck-through text stays crossed out.
+ * Padding: the stylesheet's by default, the settings' pixels.
  */
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import {
@@ -10,6 +11,7 @@ import {
 	expectNoAxeViolations,
 	heightVariable,
 	resetSite,
+	setSettings,
 	themeOf,
 } from './utils';
 
@@ -121,5 +123,39 @@ test.describe( 'struck-through text', () => {
 			'text-decoration-line',
 			'line-through'
 		);
+	} );
+} );
+
+test.describe( 'padding', () => {
+	test.beforeAll( async ( { requestUtils }, testInfo ) => {
+		await resetSite( requestUtils, themeOf( testInfo ) );
+		await createMessage( requestUtils, 'Padded' );
+	} );
+
+	test( 'half the font size above and below, the font size on the sides, by default', async ( {
+		page,
+	} ) => {
+		await page.goto( '/' );
+		const padding = await page.locator( BAR ).evaluate( ( element ) => {
+			const style = getComputedStyle( element );
+			const size = parseFloat( style.fontSize );
+			return [
+				parseFloat( style.paddingTop ) / size,
+				parseFloat( style.paddingBottom ) / size,
+				parseFloat( style.paddingLeft ) / size,
+				parseFloat( style.paddingRight ) / size,
+			];
+		} );
+		expect( padding ).toEqual( [ 0.5, 0.5, 1, 1 ] );
+	} );
+
+	test( 'the settings’ pixels', async ( { page, requestUtils } ) => {
+		await setSettings( requestUtils, {
+			padding_vertical: 0,
+			padding_horizontal: 20,
+		} );
+		await page.goto( '/' );
+		const bar = page.locator( BAR );
+		await expect( bar ).toHaveCSS( 'padding', '0px 20px' );
 	} );
 } );
