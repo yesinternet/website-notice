@@ -239,9 +239,11 @@ hidden but keep their space, so nothing moves when scripts arrive.
 ### 3.7 Admin
 
 - **`Admin\Editor`:** `use_block_editor_for_post_type` returns false for `website_notice`. The
-  classic editor keeps every button, the Text tab and the media button. Under the title, help:
-  "The message, as shown in the bar. Only bold, italic, links and text colour are shown; images,
-  headings and lists are left out."
+  classic editor (`wp_editor_settings`, the message's `content` editor only) has one row: Bold,
+  Italic, Underline, Strikethrough, Text colour, Link; no media button, drag-and-drop upload or
+  full screen; the Text tab keeps b, i and link. Under the title, help: "The message, as shown
+  in the bar, on one line. Only bold, italic, underline, strikethrough, links and text colour
+  are shown; images, headings and lists are left out."
 - **`Admin\Fields`:** replaces the Custom Fields box with "Message settings": Active checkbox
   with help; From and Until (`type="date"`, optional) with help naming the site's time zone
   (`wp_timezone_string()`); a warning when the end is before the start. Save: nonce, no autosave

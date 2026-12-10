@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T08:43:06+00:00\n"
+"POT-Creation-Date: 2026-12-10T09:06:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: website-notice\n"
@@ -41,8 +41,8 @@ msgstr ""
 msgid "https://yesinternet.gr/"
 msgstr ""
 
-#: includes/Admin/Editor.php:52
-msgid "The message, as shown in the bar, on one line. Only bold, italic, links and text colour are shown; images, headings and lists are left out."
+#: includes/Admin/Editor.php:81
+msgid "The message, as shown in the bar, on one line. Only bold, italic, underline, strikethrough, links and text colour are shown; images, headings and lists are left out."
 msgstr ""
 
 #: includes/Admin/Fields.php:44

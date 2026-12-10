@@ -41,10 +41,6 @@ msgstr "YES Internet"
 msgid "https://yesinternet.gr/"
 msgstr "https://yesinternet.gr/"
 
-#: includes/Admin/Editor.php:52
-msgid "The message, as shown in the bar, on one line. Only bold, italic, links and text colour are shown; images, headings and lists are left out."
-msgstr "Το μήνυμα, όπως εμφανίζεται στη μπάρα, σε μία γραμμή. Εμφανίζονται μόνο έντονα, πλάγια, σύνδεσμοι και χρώμα κειμένου· εικόνες, επικεφαλίδες και λίστες παραλείπονται."
-
 #: includes/Admin/Fields.php:44
 msgid "Message settings"
 msgstr "Ρυθμίσεις μηνύματος"
@@ -414,3 +410,7 @@ msgstr "Ύψος γραμμής"
 #: includes/Settings.php:263
 msgid "Animation"
 msgstr "Κίνηση"
+
+#: includes/Admin/Editor.php:81
+msgid "The message, as shown in the bar, on one line. Only bold, italic, underline, strikethrough, links and text colour are shown; images, headings and lists are left out."
+msgstr "Το μήνυμα, όπως εμφανίζεται στη μπάρα, σε μία γραμμή. Εμφανίζονται μόνο έντονα, πλάγια, υπογραμμισμένα, διαγραμμένα, σύνδεσμοι και χρώμα κειμένου· εικόνες, επικεφαλίδες και λίστες παραλείπονται."

@@ -13,7 +13,7 @@ New releases then appear on Dashboard → Updates and the Plugins screen like an
 
 ## Messages
 
-Website Notice → Add New Message. Editors and Administrators manage messages (they use the page permissions); Authors and Contributors don't see the menu. The title is only a name for the list; the message is the text in the editor. Only **bold**, *italic*, links and text colour reach the bar, on one line.
+Website Notice → Add New Message. Editors and Administrators manage messages (they use the page permissions); Authors and Contributors don't see the menu. The title is only a name for the list; the message is the text in the editor. Only **bold**, *italic*, underline, strikethrough, links and text colour reach the bar, on one line, so those are the only buttons the editor offers (no media).
 
 A message shows when it is **published**, **Active**, has some text, and today is between its optional **From** and **Until** dates (both included, in the site's time zone). The list's "Shown today" column says which ones show. Order: the Order field (Page Attributes), then newest first; at most 20.
 

@@ -6,6 +6,7 @@
 - Line height setting, default 1 (it was 1.4).
 - No padding around the message text.
 - Optional slide-in from the top on the homepage; with it on, closing the bar slides it up. None with reduced motion.
+- The message editor offers only what the bar shows: bold, italic, underline, strikethrough, text colour and link; no media button.
 
 ## 0.1.0
 
