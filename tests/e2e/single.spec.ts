@@ -126,6 +126,27 @@ test.describe( 'struck-through text', () => {
 	} );
 } );
 
+test.describe( 'a span with a class and a font size', () => {
+	test.beforeAll( async ( { requestUtils }, testInfo ) => {
+		await resetSite( requestUtils, themeOf( testInfo ) );
+		// As typed in the Code tab.
+		await createMessage(
+			requestUtils,
+			'Sale <span class="promo" id="x" style="font-size: 30px; position: fixed">today</span>'
+		);
+	} );
+
+	test( 'keeps its class and font size, nothing else', async ( { page } ) => {
+		await page.goto( '/' );
+		const span = page.locator( `${ BAR } .website-notice__text span` );
+		await expect( span ).toHaveText( 'today' );
+		await expect( span ).toHaveAttribute( 'class', 'promo' );
+		await expect( span ).toHaveAttribute( 'style', 'font-size: 30px' );
+		await expect( span ).not.toHaveAttribute( 'id' );
+		await expect( span ).toHaveCSS( 'font-size', '30px' );
+	} );
+} );
+
 test.describe( 'padding', () => {
 	test.beforeAll( async ( { requestUtils }, testInfo ) => {
 		await resetSite( requestUtils, themeOf( testInfo ) );

@@ -37,7 +37,7 @@ updater findings (§3.10); a tagged release installs as an update from the site'
 | Classic-theme placement | Automatic at `wp_body_open`; for themes that never call it, a documented template tag and shortcode. No JavaScript that moves the bar |
 | Appearance settings | Background, text colour, alignment, font size (px), line height, optional slide-in on the homepage. No colour per message |
 | Message editor | The full classic editor (untrimmed); block editor off for the type |
-| Output HTML | `a` (href, target, rel), `strong`, `em`, `b`, `i`, `del` and `s` (no attributes; the classic editor's Strikethrough writes `del`), `span` (style limited to `color`, `background-color`, `text-decoration`) |
+| Output HTML | `a` (href, target, rel), `strong`, `em`, `b`, `i`, `del` and `s` (no attributes; the classic editor's Strikethrough writes `del`), `span` (class, each name cleaned with `sanitize_html_class()`; style limited to `color`, `background-color`, `text-decoration`, `font-size`) |
 | Dismiss | Optional setting, off by default; remembered in `localStorage` until the messages change |
 | Sticky headers | `--website-notice-height` on `<html>` only; no sticky-bar setting |
 | Multilingual | None for now (no Polylang/WPML code). The plugin itself is translatable; Greek first |
@@ -132,9 +132,10 @@ Ported from Evathlon `Promos`, minus the Polylang parts.
   as blank), and today (`wp_timezone()`, `Y-m-d`) within the optional start and end dates, both
   inclusive.
 - `html( WP_Post ): string`: remove `script` and `style` elements with their contents; turn `</p>`
-  and `<br>` into spaces; `wp_kses` with the allowed tags in §2, and on `span` keep `style` only,
-  then filter the style through a small allow-list (`color`, `background-color`,
-  `text-decoration`) with `safecss_filter_attr`; links keep only `wp_allowed_protocols()`
+  and `<br>` into spaces; `wp_kses` with the allowed tags in §2, and on `span` keep `class` and
+  `style` only, then clean each class name with `sanitize_html_class()` and filter the style
+  through a small allow-list (`color`, `background-color`, `text-decoration`, `font-size`) with
+  `safecss_filter_attr`; links keep only `wp_allowed_protocols()`
   addresses; collapse whitespace; trim. The result is one line.
 - `text( WP_Post ): string`: `html()` without tags, entities decoded; used by the admin list.
 - `key( WP_Post[] ): string`: the first 12 hex characters of `md5` of the IDs and

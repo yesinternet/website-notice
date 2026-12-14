@@ -40,14 +40,17 @@ final class Messages {
 		// Struck through: the classic editor's Strikethrough writes <del>.
 		'del'    => array(),
 		's'      => array(),
-		'span'   => array( 'style' => true ),
+		'span'   => array(
+			'class' => true,
+			'style' => true,
+		),
 	);
 
 	/**
 	 * What a span keeps of its style: the classic editor's text colour, background colour and
-	 * underline.
+	 * underline, and a font size typed in the Code tab.
 	 */
-	private const STYLES = array( 'color', 'background-color', 'text-decoration' );
+	private const STYLES = array( 'color', 'background-color', 'text-decoration', 'font-size' );
 
 	/**
 	 * The messages to show today, by their order field, then newest first.
@@ -100,8 +103,9 @@ final class Messages {
 
 	/**
 	 * A message as one line of HTML: bold, italic, struck-through text, links on safe addresses
-	 * (WordPress's allowed protocols) and spans with a colour or underline; every other tag dropped, a script or style
-	 * with its code; paragraphs and line breaks as spaces.
+	 * (WordPress's allowed protocols) and spans with a class, colour, underline or font size;
+	 * every other tag dropped, a script or style with its code; paragraphs and line breaks as
+	 * spaces.
 	 *
 	 * @param WP_Post $post The message.
 	 */
@@ -112,11 +116,8 @@ final class Messages {
 		$html = (string) preg_replace( '@</p>|<br\s*/?>@i', ' ', $html );
 		$html = wp_kses( $html, self::TAGS );
 		$html = (string) preg_replace_callback(
-			'/<span style="([^"]*)">/i',
-			static function ( array $found ): string {
-				$style = self::span_style( html_entity_decode( $found[1], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-				return '' === $style ? '<span>' : '<span style="' . esc_attr( $style ) . '">';
-			},
+			'/<span\b([^>]*)>/i',
+			static fn ( array $found ): string => self::span( $found[1] ),
 			$html
 		);
 		return trim( (string) preg_replace( '/\s+/u', ' ', $html ) );
@@ -140,6 +141,35 @@ final class Messages {
 	public static function key( array $posts ): string {
 		$parts = array_map( fn ( WP_Post $post ): string => $post->ID . ':' . $post->post_modified_gmt, $posts );
 		return substr( md5( implode( '|', $parts ) ), 0, 12 );
+	}
+
+	/**
+	 * A span rebuilt from its cleaned class and style; kses has left it no other attribute.
+	 *
+	 * @param string $attributes The span's attributes, as kses left them.
+	 */
+	private static function span( string $attributes ): string {
+		$found = wp_kses_hair( $attributes, wp_allowed_protocols() );
+		$span  = '<span';
+		foreach ( array( 'class', 'style' ) as $name ) {
+			$value = html_entity_decode( (string) ( $found[ $name ]['value'] ?? '' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			$value = 'class' === $name ? self::span_class( $value ) : self::span_style( $value );
+			if ( '' !== $value ) {
+				$span .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+			}
+		}
+		return $span . '>';
+	}
+
+	/**
+	 * A span's class names, each cleaned (sanitize_html_class()); "" when none is left.
+	 *
+	 * @param string $classes The class attribute's value.
+	 */
+	private static function span_class( string $classes ): string {
+		$names = preg_split( '/\s+/', $classes, -1, PREG_SPLIT_NO_EMPTY );
+		$names = array_map( 'sanitize_html_class', false === $names ? array() : $names );
+		return implode( ' ', array_filter( $names, static fn ( string $name ): bool => '' !== $name ) );
 	}
 
 	/**

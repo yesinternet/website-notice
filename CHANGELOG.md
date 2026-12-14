@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The Message settings box (Active and the dates) is in the sidebar, below Publish, instead of under the message.
+- A span in the message keeps a `class` (each name cleaned) and a `font-size` in its style, typed in the Code tab.
 
 ## 0.3.0
 
