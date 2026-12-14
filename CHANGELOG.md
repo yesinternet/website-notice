@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The Message settings box (Active and the dates) is in the sidebar, below Publish, instead of under the message.
+
 ## 0.3.0
 
 - Padding settings in pixels: top and bottom, left and right. Empty is 0.5em top and bottom (it was 0.25em) and 1em on the sides.

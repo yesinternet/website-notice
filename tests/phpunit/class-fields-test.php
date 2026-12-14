@@ -43,14 +43,20 @@ final class Fields_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The box replaces WordPress's Custom Fields box.
+	 * The box sits in the sidebar, below Publish, and replaces WordPress's Custom Fields box.
 	 */
 	public function test_box_replaces_custom_fields(): void {
 		global $wp_meta_boxes;
+		// As WordPress adds them before the plugin's: Publish, then Post Attributes.
+		add_meta_box( 'submitdiv', 'Publish', '__return_null', PostType::NAME, 'side', 'core' );
+		add_meta_box( 'pageparentdiv', 'Post Attributes', '__return_null', PostType::NAME, 'side', 'core' );
 		add_meta_box( 'postcustom', 'Custom Fields', '__return_null', PostType::NAME, 'normal' );
 		Fields::add_box();
 
-		$this->assertArrayHasKey( 'website-notice-fields', $wp_meta_boxes[ PostType::NAME ]['normal']['high'] );
+		$this->assertSame( array( 'submitdiv', 'website-notice-fields', 'pageparentdiv' ), array_keys( $wp_meta_boxes[ PostType::NAME ]['side']['core'] ) );
+		foreach ( $wp_meta_boxes[ PostType::NAME ]['normal'] as $boxes ) {
+			$this->assertArrayNotHasKey( 'website-notice-fields', $boxes );
+		}
 		$this->assertFalse( $wp_meta_boxes[ PostType::NAME ]['normal']['default']['postcustom'] );
 	}
 

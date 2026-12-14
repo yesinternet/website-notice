@@ -250,9 +250,9 @@ hidden but keep their space, so nothing moves when scripts arrive.
   full screen; the Text tab keeps b, i, link and del. Under the title, help: "The message, as shown
   in the bar, on one line. Only bold, italic, underline, strikethrough, links and text colour
   are shown; images, headings and lists are left out."
-- **`Admin\Fields`:** replaces the Custom Fields box with "Message settings": Active checkbox
-  with help; From and Until (`type="date"`, optional) with help naming the site's time zone
-  (`wp_timezone_string()`); a warning when the end is before the start. Save: nonce, no autosave
+- **`Admin\Fields`:** replaces the Custom Fields box with "Message settings", in the sidebar
+  below Publish: Active checkbox with help; From and Until (`type="date"`, optional) with help
+  naming the site's time zone (`wp_timezone_string()`); a warning when the end is before the start. Save: nonce, no autosave
   or revision, `edit_post` capability. Columns: "Message" after the title (plain text) and "Shown
   today" before the date ("Yes"/"No", then "From …", "Until …" or "… – …", dates in the site's
   `date_format` via `wp_date`).

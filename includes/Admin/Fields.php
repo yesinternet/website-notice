@@ -15,7 +15,7 @@ use WP_Post;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Under the message: Active and the optional dates. Each value is cleaned by its field's own
+ * In the sidebar, below Publish: Active and the optional dates. Each value is cleaned by its field's own
  * sanitising (PostType).
  */
 final class Fields {
@@ -36,12 +36,19 @@ final class Fields {
 	}
 
 	/**
-	 * Adds the box under the message, in place of WordPress's "Custom Fields" box: that one
-	 * would show the raw fields and save them too. Runs on `add_meta_boxes_website_notice`.
+	 * Adds the box to the sidebar, below Publish, in place of WordPress's "Custom Fields" box:
+	 * that one would show the raw fields and save them too. Runs on
+	 * `add_meta_boxes_website_notice`.
 	 */
 	public static function add_box(): void {
+		global $wp_meta_boxes;
 		remove_meta_box( 'postcustom', PostType::NAME, 'normal' );
-		add_meta_box( 'website-notice-fields', __( 'Message settings', 'website-notice' ), array( self::class, 'render' ), PostType::NAME, 'normal', 'high' );
+		add_meta_box( 'website-notice-fields', __( 'Message settings', 'website-notice' ), array( self::class, 'render' ), PostType::NAME, 'side', 'core' );
+		// Publish and Post Attributes come first at this priority: put the box between them.
+		$boxes = $wp_meta_boxes[ PostType::NAME ]['side']['core'];
+		$box   = array( 'website-notice-fields' => $boxes['website-notice-fields'] );
+		unset( $boxes['website-notice-fields'] );
+		$wp_meta_boxes[ PostType::NAME ]['side']['core'] = self::insert( $boxes, 'submitdiv', 1, $box ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Only reorders the boxes WordPress registered.
 	}
 
 	/**
@@ -130,13 +137,13 @@ final class Fields {
 	}
 
 	/**
-	 * Columns put next to another one, or at the end without it.
+	 * Columns (or boxes) put next to another one, or at the end without it.
 	 *
-	 * @param array<string, string> $columns Column key => heading.
-	 * @param string                $key     The column to put them next to.
-	 * @param int                   $after   0: before it, 1: after it.
-	 * @param array<string, string> $added   The columns to put in.
-	 * @return array<string, string>
+	 * @param array<string, mixed> $columns Column key => heading.
+	 * @param string               $key     The column to put them next to.
+	 * @param int                  $after   0: before it, 1: after it.
+	 * @param array<string, mixed> $added   The columns to put in.
+	 * @return array<string, mixed>
 	 */
 	private static function insert( array $columns, string $key, int $after, array $added ): array {
 		$at = array_search( $key, array_keys( $columns ), true );
