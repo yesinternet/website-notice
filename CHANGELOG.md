@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- The Message settings box (Active and the dates) is in the sidebar, below Publish, instead of under the message.
+- A span in the message keeps a `class` (each name cleaned) and a `font-size` in its style, typed in the Code tab.
+
 ## 0.3.0
 
 - Padding settings in pixels: top and bottom, left and right. Empty is 0.5em top and bottom (it was 0.25em) and 1em on the sides.

@@ -239,12 +239,34 @@ final class Messages_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Spans keep only their colour, background colour and underline.
+	 * Spans keep their colour, background colour, underline and font size, and their class;
+	 * any other style or attribute goes.
 	 */
 	public function test_span_styles_are_limited(): void {
-		$post = get_post( $this->message( 'Name', array(), array( 'post_content' => '<span style="color: #ff0000; font-size: 40px; text-decoration: underline;">red</span> <span style="font-size: 40px">big</span> <span style="background-color: #00ff00" class="x">green</span>' ) ) );
+		$post = get_post( $this->message( 'Name', array(), array( 'post_content' => '<span style="color: #ff0000; font-size: 40px; text-decoration: underline; position: fixed">red</span> <span style="font-size: 1.2em">big</span> <span style="background-color: #00ff00" class="x" id="y" data-z="1">green</span> <span style="width: 100px">plain</span>' ) ) );
 
-		$this->assertSame( '<span style="color: #ff0000; text-decoration: underline">red</span> <span>big</span> <span style="background-color: #00ff00">green</span>', Messages::html( $post ) );
+		$this->assertSame( '<span style="color: #ff0000; font-size: 40px; text-decoration: underline">red</span> <span style="font-size: 1.2em">big</span> <span class="x" style="background-color: #00ff00">green</span> <span>plain</span>', Messages::html( $post ) );
+	}
+
+	/**
+	 * Each class name is cleaned (sanitize_html_class()); a class with no valid name left goes.
+	 */
+	public function test_span_classes_are_cleaned(): void {
+		$post = get_post( $this->message( 'Name', array(), array( 'post_content' => "<span class=\"promo big! x\">a</span> <span class=\"  \">b</span> <span class=\"!!!\">c</span> <span class='promo' style='font-size:18px'>d</span>" ) ) );
+
+		$this->assertSame( '<span class="promo big x">a</span> <span>b</span> <span>c</span> <span class="promo" style="font-size: 18px">d</span>', Messages::html( $post ) );
+	}
+
+	/**
+	 * A class or style can't break out of its attribute, and unsafe CSS still goes.
+	 */
+	public function test_span_attributes_stay_safe(): void {
+		kses_remove_filters();
+		$post = get_post( $this->message( 'Name', array(), array( 'post_content' => '<span class="x&quot; onclick=&quot;alert(1)" style="font-size: expression(alert(2)); color: red">a</span>' ) ) );
+		$html = Messages::html( $post );
+
+		$this->assertMatchesRegularExpression( '#^<span class="[A-Za-z0-9_ -]+" style="color: red">a</span>$#', $html );
+		$this->assertStringNotContainsString( 'alert(', $html );
 	}
 
 	/**

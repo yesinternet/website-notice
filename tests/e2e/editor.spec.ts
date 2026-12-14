@@ -1,6 +1,6 @@
 /**
  * The message editor offers only what the bar shows: no media, one row of buttons, a short
- * Text tab.
+ * Text tab. Its settings box sits in the sidebar, below Publish.
  */
 import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 
@@ -44,4 +44,21 @@ test( 'a message has only the buttons the bar shows', async ( {
 	).toEqual( [ 'b', 'i', 'link', 'del' ] );
 	// The editor remembers the tab: back to Visual for the next test.
 	await page.locator( '#content-tmce' ).click();
+} );
+
+test( 'the message settings box is in the sidebar, below Publish', async ( {
+	page,
+	admin,
+} ) => {
+	await admin.visitAdminPage( 'post-new.php', 'post_type=website_notice' );
+
+	const boxes = page.locator( '#side-sortables > .postbox' );
+	await expect( boxes.first() ).toHaveId( 'submitdiv' );
+	await expect( boxes.nth( 1 ) ).toHaveId( 'website-notice-fields' );
+	await expect(
+		page.locator( '#website-notice-fields' ).getByLabel( 'Active' )
+	).toBeVisible();
+	await expect(
+		page.locator( '#normal-sortables #website-notice-fields' )
+	).toHaveCount( 0 );
 } );
